@@ -48,6 +48,15 @@ export function initDialogs(getScene: () => SceneApi | null) {
     d.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
     // clic sur le voile (en dehors du billet)
     d.addEventListener('click', (e) => { if (e.target === d) close(); });
+    // le focus reste dans la fenêtre : Tab boucle du dernier élément au premier
+    d.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const f = $$('button, a[href], summary, input, textarea', d).filter((el) => el.offsetParent !== null || el === document.activeElement);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !d.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || !d.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+    });
     $$('[data-close]', d).forEach((b) => b.addEventListener('click', () => close()));
     $$('[data-dialog-step]', d).forEach((b) => b.addEventListener('click', () => {
       const ids = getScene()?.visibleIds() ?? $$('dialog[data-dialog]').map((x) => x.dataset.dialog!);

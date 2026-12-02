@@ -105,7 +105,7 @@ main:focus,.stage:focus,.terminus-sec:focus{outline:none}
 .scene-on .tk-wrap{position:absolute;left:0;right:0;top:0;height:82px;cursor:pointer;transform-origin:50% 0;opacity:0;visibility:hidden;will-change:transform,opacity}
 .scene-on .tk-wrap.vis{visibility:visible}
 .scene-on .tk-wrap.front{filter:drop-shadow(var(--shadow-ticket))}
-.scene-on .ticket.stacked{background:rgba(253,249,243,0.94)}
+.scene-on .ticket.stacked{background:#FBF6EF;backdrop-filter:none;-webkit-backdrop-filter:none}
 .scene-on .tk-wrap:not(.front):hover .ticket.stacked{background:#FFFDF9}
 .scene-on .ticket{height:100%;min-height:0;overflow:hidden}
 .scene-on .tk-main{justify-content:center;padding:16px 30px;gap:6px;overflow:hidden}

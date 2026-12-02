@@ -58,7 +58,7 @@ Les valeurs exactes sont dans `design-system/tokens.json`. Rappel :
 2. **Accueil** : salutation personnalisable (voir § 7), accroche (`accueil.accroche`, H1), ligne « qui / quoi / où » (`accueil.qui_quoi_ou`), invitation au voyage (`accueil.invitation`), bouton « Monter à bord », photo (`contact.photo`). Le bouton « Pause ludique · 1 min » n'apparaît que si `v2.quiz` est renseigné.
 3. **Sélecteur de trajet** : « Trajet complet (9) / Trajet express (5) » en sélecteur à pastille qui glisse (nombres calculés). Lien discret « Filtrer par thème ⌄ » qui déplie des étiquettes de filtre (fonction secondaire, à ne pas mettre en avant). La liste des thèmes est tirée des billets.
 4. **Le voyage** : scène plein écran (voir § 4).
-5. **Terminus Marseille** : carte sombre avec `site.json > terminus` (titre « Et maintenant, on en parle ? », texte), la carte bonus du billet terminus, puis les boutons « Me contacter » (mailto), « LinkedIn » et « CV PDF ». Un bouton dont la valeur est `null` est masqué. La note `pourquoi_ce_site` est affichée discrètement sous la carte, suivie du pied de page (`pied_de_page`).
+5. **Terminus Marseille** : carte sombre avec `site.json > terminus` (titre « Et maintenant, on en parle ? », texte), la carte bonus du billet terminus, puis les boutons « Me contacter » (mailto), « LinkedIn » et « CV PDF ». Un bouton dont la valeur est `null` est masqué. Sous les boutons, un formulaire **« Proposer un échange »** (nom, entreprise, e-mail, téléphone facultatif, message facultatif) : le visiteur laisse ses coordonnées pour être rappelé. Le numéro de Clément n'est jamais publié. La note `pourquoi_ce_site` est affichée discrètement sous la carte, suivie du pied de page (`pied_de_page`).
 6. **Sections V2** (Pause ludique / quiz, Bibliothèque, En dehors du bureau) : non affichées tant que `site.json > v2.*` vaut `null`, mais la structure du code doit pouvoir les accueillir sans refonte.
 
 ## 4. Le voyage : un geste, un billet
@@ -81,7 +81,8 @@ C'est le cœur du site et la partie la plus délicate. Reproduire fidèlement le
 - **Billet terminus** (`terminus: true`) : dernier billet de la pile, dans une variante « TERMINUS · MARSEILLE ». Il n'a ni accroche ni rubriques : il montre ses chiffres et l'aperçu de sa carte bonus. Ouvert, il donne un billet déplié réduit (chiffres, carte bonus, boutons de contact).
 - **Panneau** : les clapets basculent vers l'année et l'étape du billet en cours (190 ms par clapet, cascade de 45 ms de gauche à droite, directement sur le bon caractère).
 - **Consigne** : au premier passage, une pastille « Un geste, un billet : molette, glisser ou flèches ↑ ↓ » s'affiche en bas et disparaît au premier geste.
-- **Mobile** (< 760 px) : le panneau devient une barre fine en haut de la scène (année en clapets, étape, progression). Les billets prennent toute la largeur, le talon passe au-dessus.
+- **Mobile** (< 760 px) : le panneau devient une barre fine en haut de la scène (année en clapets, étape, progression). Les billets prennent toute la largeur ; le talon passe sous le corps, sur une ligne (au-dessus dans le billet déplié).
+- **Écran trop bas** (< 520 px de haut) ou **sans JavaScript** : les billets s'affichent en simple liste lisible.
 
 ## 5. Le billet déplié
 
@@ -158,7 +159,7 @@ Les fichiers joints (photo, CV) sont dans `assets/` et référencés depuis `sit
 - `meta.titre_page`, `meta.description` : `<title>`, description, Open Graph.
 - `accueil` : `accroche`, `qui_quoi_ou`, `invitation`, `salutation_personnalisee` (avec `{entreprise}`), `salutation_defaut` (ou `null`).
 - `terminus` : `titre`, `texte`, `pourquoi_ce_site`.
-- `contact` : `email`, `linkedin`, `cv_pdf`, `photo` (chemins relatifs à la racine du dépôt, ou `null`).
+- `contact` : `email`, `linkedin`, `cv_pdf`, `photo` (chemins relatifs à la racine du dépôt, ou `null`), `formulaire` (adresse d'un service d'envoi comme Formspree ; si `null`, le formulaire ouvre la messagerie du visiteur avec le message prêt). Le CV publié est une **version sans numéro de téléphone** ; la version complète n'est remise qu'aux recruteurs.
 - `pied_de_page`, `goatcounter` (code du compteur ou `null`).
 - `v2` : `quiz`, `bibliotheque`, `en_dehors_du_bureau` (`null` tant que le contenu n'existe pas).
 
