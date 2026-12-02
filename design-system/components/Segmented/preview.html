@@ -1,0 +1,13 @@
+<!-- @dsCard group="Actions" height=110 subtitle="Trajet complet / express" -->
+<div class="ds-root" style="padding:24px;background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 42%,var(--sky-low) 75%,var(--sky-horizon) 100%);">
+ <div class="seg sq-m" role="group" aria-label="Type de trajet" id="seg">
+  <span class="pill" id="pill"></span>
+  <button type="button" aria-pressed="true">Trajet complet <span class="n">17</span></button>
+  <button type="button" aria-pressed="false">Trajet express <span class="n">6</span></button>
+ </div>
+</div>
+<script>
+(function(){var seg=document.getElementById('seg'),pill=document.getElementById('pill'),b=seg.querySelectorAll('button');
+function place(i){pill.style.width=b[0].offsetWidth+'px';pill.style.transform='translateX('+(i*b[0].offsetWidth)+'px)';b.forEach(function(x,k){x.setAttribute('aria-pressed',k===i?'true':'false')})}
+b.forEach(function(x,k){x.addEventListener('click',function(){place(k)})});requestAnimationFrame(function(){place(0)});})();
+</script>

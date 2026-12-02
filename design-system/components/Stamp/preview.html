@@ -1,0 +1,9 @@
+<!-- @dsCard group="Billet" height=150 subtitle="À composter / Composté" -->
+<div class="ds-root" style="display:flex;gap:36px;align-items:center;padding:24px 28px;background:var(--paper)">
+ <div class="stamp todo"><span class="s1">✦</span><span class="s2">À COMPOSTER</span><span class="s3">INITIATIVE</span></div>
+ <div class="stamp done" id="st"><span class="s1">✦ COMPOSTÉ</span><span class="s2">2024</span><span class="s3">AIX · MRS</span></div>
+ <button class="btn" type="button" id="again">Composter à nouveau</button>
+</div>
+<script>
+document.getElementById('again').addEventListener('click',function(){var s=document.getElementById('st');s.style.animation='none';void s.offsetWidth;s.style.animation='';});
+</script>

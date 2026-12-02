@@ -1,0 +1,27 @@
+# Portfolio de Clément — consignes pour Claude Code
+
+## Le projet
+Site-CV d'une page, hébergé sur GitHub Pages. Tout est décrit dans `SPEC.md` : lis-le en entier avant toute chose. Le dossier `design-system/` est la source de vérité visuelle (lis d'abord `design-system/README.md`, puis `tokens.json` et `components/bundle.css`) : les variables CSS du site viennent de `tokens.json`, et toute nouvelle section se compose à partir de ces composants. La référence visuelle et comportementale est `reference/prototype-v2.dc.html` (prototype validé). Ouvre-le pour retrouver les valeurs exactes (couleurs, tailles, timings, logique du défilement), mais ne le copie pas tel quel : c'est un format de prototypage, pas du code de production.
+
+## Comment travailler avec moi
+- Je ne suis pas développeur web. Explique tes choix techniques en une ou deux phrases simples, sans jargon inutile.
+- Réponds en français.
+- Commence par un plan (mode plan) et attends ma validation avant d'écrire du code.
+- Avance par étapes livrables, dans cet ordre : 1) squelette du projet et déploiement GitHub Pages qui fonctionne, 2) page statique complète (sans animation), 3) scène « un geste, un billet », 4) panneau à clapets, 5) billet déplié, 6) finitions (ciel, compostage, mobile, accessibilité, performance).
+- À la fin de chaque étape : lance le site en local, vérifie-le toi-même (captures si possible), dis-moi quoi regarder et comment (`npm run dev` puis l'adresse), puis propose un commit.
+- Ne modifie jamais le contenu (textes) de `content/*.json` sans me le demander. S'il manque un champ, affiche un repli propre et signale-le.
+- Pas de dépendance lourde sans justification. Pas de framework d'interface (React, Vue) sauf si tu me prouves que c'est nécessaire.
+
+## Règles de design non négociables
+- Terracotta `#A84B2A` uniquement pour l'essentiel (actions, tampons, gare en cours, « VOUS ÊTES ICI », initiatives).
+- Polices : IBM Plex Sans Condensed, IBM Plex Sans, IBM Plex Mono, JetBrains Mono pour les clapets.
+- Un geste = un billet. Jamais de défilement libre dans la scène, jamais de saut de plusieurs billets en un geste.
+- Les filtres restent discrets (repliés par défaut).
+- Panneau à clapets en version claire.
+- `prefers-reduced-motion` respecté partout.
+
+## Vérifications avant chaque commit
+- `npm run build` passe sans erreur ni avertissement.
+- Pas de défilement horizontal à 375 px.
+- Navigation complète au clavier, focus visible.
+- Lighthouse : performance et accessibilité ≥ 90 sur mobile.
