@@ -1,0 +1,17 @@
+---
+import { nom, site, withBase } from '../lib/content';
+import Icon from './Icon.astro';
+const v2 = site.v2 ?? {};
+---
+<header class="wrap topbar-wrap">
+  <div class="topbar">
+    <a class="brand" href="#contenu"><Icon name="train" size={22} /><span class="ttl">{nom}</span></a>
+    <nav aria-label="Navigation principale" class="topnav">
+      <a class="btn ghost nav-link" href="#frise">Le voyage</a>
+      {v2.quiz && <a class="btn ghost nav-link" href="#quiz">Pause ludique</a>}
+      {v2.bibliotheque && <a class="btn ghost nav-link" href="#biblio">Bibliothèque</a>}
+      {site.contact.cv_pdf && <a class="btn nav-cv" href={withBase(site.contact.cv_pdf)} download>CV PDF</a>}
+      {site.contact.email && <a class="btn primary" href={`mailto:${site.contact.email}`}>Me contacter</a>}
+    </nav>
+  </div>
+</header>

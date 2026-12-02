@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { nom, site } from '../lib/content';
+import Icon from './Icon.astro';
+
+const a = site.accueil;
+const images = import.meta.glob<{ default: ImageMetadata }>('/assets/*.{jpg,jpeg,png,webp}', { eager: true });
+const photo = site.contact.photo ? images['/' + site.contact.photo.replace(/^\//, '')]?.default : undefined;
+if (site.contact.photo && !photo) console.warn(`[contenu] photo introuvable : ${site.contact.photo} (monogramme affiché)`);
+---
+<section class="hero wrap" aria-labelledby="accroche">
+  <div class="hero-text">
+    <p class="greet" data-greet data-template={a.salutation_personnalisee ?? ''} hidden={!a.salutation_defaut}>{a.salutation_defaut}</p>
+    <h1 id="accroche" class="ttl hero-title">{a.accroche}</h1>
+    {a.qui_quoi_ou && <p class="hero-lead">{a.qui_quoi_ou}</p>}
+    {a.invitation && <p class="hero-invite">{a.invitation}</p>}
+    <div class="hero-actions">
+      <a class="btn primary lg" href="#frise" data-board>Monter à bord<Icon name="arrow" class="arw" /></a>
+      {site.v2?.quiz && <a class="btn glass lg" href="#quiz">Pause ludique · 1 min</a>}
+    </div>
+  </div>
+  <div class="hero-photo">
+    {photo ? (
+      <Image src={photo} alt={`Portrait de ${nom}`} width={600} height={600} format="webp" quality={78} loading="eager" fetchpriority="high" class="photo" />
+    ) : (
+      <div class="photo monogram" aria-hidden="true"><span class="ttl">CS</span></div>
+    )}
+  </div>
+</section>

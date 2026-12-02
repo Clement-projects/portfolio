@@ -1,0 +1,25 @@
+---
+import { billets, site, withBase } from '../lib/content';
+import BonusCard from './BonusCard.astro';
+import ContactForm from './ContactForm.astro';
+import Icon from './Icon.astro';
+const t = site.terminus;
+const term = billets.find((b) => b.terminus);
+const c = site.contact;
+---
+<section id="terminus" class="wrap terminus-sec" aria-labelledby="terminus-title" tabindex="-1">
+  <div class="terminus">
+    <span class="eyebrow">Terminus · Marseille</span>
+    <h2 id="terminus-title">{t.titre}</h2>
+    {t.texte && <p>{t.texte}</p>}
+    {term && term.cartes_bonus.map((x) => <BonusCard carte={x} year={term.annee} dark />)}
+    <div class="actions">
+      {c.email && <a class="btn on-dark lg" href={`mailto:${c.email}`}>Me contacter<Icon name="arrow" class="arw" /></a>}
+      {c.linkedin && <a class="btn on-dark-2 lg" href={c.linkedin} target="_blank" rel="noopener">LinkedIn</a>}
+      {c.cv_pdf && <a class="btn on-dark-2 lg" href={withBase(c.cv_pdf)} download>CV PDF</a>}
+    </div>
+    <ContactForm />
+  </div>
+  {t.pourquoi_ce_site && <p class="why">{t.pourquoi_ce_site}</p>}
+  {site.pied_de_page && <footer class="foot"><p>{site.pied_de_page}</p></footer>}
+</section>

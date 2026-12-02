@@ -1,0 +1,10 @@
+---
+/** Tampon : « À COMPOSTER » (pointillés) tant que l'initiative n'est pas trouvée, « COMPOSTÉ » ensuite.
+ *  Les deux faces sont rendues ; le script affiche la bonne selon la progression. */
+interface Props { year: string; keys: string[]; class?: string }
+const { year, keys, class: cls = '' } = Astro.props;
+---
+<span class={`stamp-slot ${cls}`} data-stamp={keys.join(' ')} aria-hidden="true">
+  <span class="stamp todo"><span class="s1">À COMPOSTER</span><span class="s2">✦</span></span>
+  <span class="stamp done"><span class="s1">COMPOSTÉ</span><span class="s2 ttl">✦ {year}</span><span class="s3">INITIATIVE</span></span>
+</span>

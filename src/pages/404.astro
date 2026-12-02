@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Flaps from '../components/Flaps.astro';
+import { nom, withBase } from '../lib/content';
+---
+<Base title={`Train supprimé · ${nom}`} noindex>
+  <div class="sky" aria-hidden="true"><div class="sky-dawn"></div></div>
+  <main id="contenu" class="wrap notfound">
+    <div class="nf-board">
+      <span class="lbl">DÉPARTS → ???</span>
+      <Flaps name="nf" size="word" length={9} text="SUPPRIMÉ" label="Statut :" />
+    </div>
+    <h1 class="ttl">Ce train n’existe pas, ou plus.</h1>
+    <p>La page demandée a dû changer de quai. Le voyage, lui, part toujours de l’accueil.</p>
+    <a class="btn primary lg" href={withBase('/')}>Retour à l’accueil</a>
+  </main>
+</Base>

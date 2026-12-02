@@ -19,7 +19,8 @@
   },
   "contact": {
     "email": "clement.schuler@gadz.org",
-    "linkedin": null,
+    "linkedin": "https://www.linkedin.com/in/cl%C3%A9ment-schuler/",
+    "formulaire": null,
     "cv_pdf": "assets/CV_Clement_Schuler.pdf",
     "photo": "assets/photo.jpg"
   },

@@ -1,0 +1,21 @@
+{
+  "name": "portfolio-clement-schuler",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.4.12"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@fontsource/ibm-plex-mono": "5.2.7",
+    "@fontsource/ibm-plex-sans-condensed": "5.2.8",
+    "@types/node": "22.19.1",
+    "satori": "0.18.3",
+    "typescript": "5.9.3"
+  }
+}
