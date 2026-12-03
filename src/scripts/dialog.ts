@@ -6,7 +6,6 @@ interface SceneApi {
   visibleIds(): string[];
   goToId(id: string): void;
   setDialogOpen(open: boolean): void;
-  unlockForJump(): void;
 }
 
 export function initDialogs(getScene: () => SceneApi | null) {
@@ -70,7 +69,6 @@ export function initDialogs(getScene: () => SceneApi | null) {
     $$<HTMLAnchorElement>('[data-close-to]', d).forEach((a) => a.addEventListener('click', (e) => {
       e.preventDefault();
       close(false);
-      getScene()?.unlockForJump();
       const target = document.getElementById(a.dataset.closeTo!);
       target?.scrollIntoView({ behavior: reducedMotion() ? 'instant' : 'smooth' });
       target?.focus({ preventScroll: true });
