@@ -1,0 +1,506 @@
+{
+  "version": "2026-12-02",
+  "source": "Notion · Billets du portfolio (tous au statut Validé)",
+  "etapes": [
+    {
+      "id": 1,
+      "nom": "Formation"
+    },
+    {
+      "id": 2,
+      "nom": "Arts et Métiers"
+    },
+    {
+      "id": 3,
+      "nom": "Expériences pro"
+    },
+    {
+      "id": 4,
+      "nom": "Voyage"
+    },
+    {
+      "id": 5,
+      "nom": "Cap sur Marseille",
+      "nom_panneau": "Cap Marseille"
+    }
+  ],
+  "nb_initiatives": 11,
+  "billets": [
+    {
+      "arret": 1,
+      "id": "prepa",
+      "titre": "Classe préparatoire (physique)",
+      "libelle_court": "Prépa physique",
+      "annee": "2017",
+      "periode": "2017 – 2019",
+      "lieu": "Lycée Vauvenargues, Aix-en-Provence",
+      "etape": 1,
+      "themes": [
+        "Formation",
+        "Data & IA"
+      ],
+      "trajet_express": false,
+      "initiative_billet": false,
+      "chiffres": [
+        {
+          "valeur": "Top 7",
+          "libelle": "des prépas PT (l’Étudiant 2026)"
+        }
+      ],
+      "lien": null,
+      "accroche": "Deux ans de sciences à haute dose, dans une prépa PT classée 7e de France. J’y ai appris à apprendre vite, sans jamais garder complètement la tête dans le guidon.",
+      "bulle_initiative": null,
+      "detail": {
+        "contexte": "Une prépa PT classée 7e de France par l’Étudiant (classement 2026), avec un corps professoral exigeant et très bienveillant.",
+        "action": "Deux ans de maths, de physique et de sciences de l’ingénieur, puis les concours, qui m’ont mené aux Arts et Métiers. En chemin, j’ai découvert l’informatique, une matière que j’ai adorée et où j’ai excellé.",
+        "structurant": "Décomposer un problème complexe et tenir le rythme. Et l’analyse fonctionnelle : une méthode pour aborder n’importe quel problème, même mal posé.",
+        "differenciant": "Je ne restais pas tête baissée : je gardais d’autres activités pour m’aérer l’esprit. Moins assidu que d’autres sur les exercices, je faisais plus facilement les liens et je voyais l’ensemble.",
+        "aime": "L’émulation intellectuelle : une classe entière qui veut toujours aller plus loin. Une énergie qui me manque encore aujourd’hui.",
+        "moins_aime": "Mon manque de maturité : obnubilé par le classement des écoles, je m’étais posé des barrières sans même les voir. J’en ai tiré qu’on a toujours des biais : les repérer est la première étape, et j’y travaille chaque jour.",
+        "retenu": "Prendre du recul n’est pas du temps perdu : c’est là que les liens se font."
+      },
+      "cartes_bonus": [
+        {
+          "id": "scraper",
+          "titre": "Mon premier code : un scraper de paris sportifs",
+          "bulle": "Et si l’émotion des supporters faisait mentir les cotes ?",
+          "texte": [
+            "En cours, on codait en Python. J’ai voulu aller plus loin : récupérer automatiquement les cotes de plusieurs sites de paris sportifs. Sans IA à l’époque, tout passait par la documentation, les forums et Selenium pour piloter un navigateur.",
+            "L’idée venait de la bourse : quand deux bookmakers ne s’accordent pas, un arbitrage devient possible. J’y ai ajouté une couche : comparer ces cotes aux pronostics de mes camarades, fans de foot, sur Mon Petit Gazon. Un gros écart trahissait un match chargé d’émotion, donc une cote peut-être mal placée.",
+            "J’y voyais un produit à vendre. Deux obstacles m’ont arrêté : récupérer les données de sites qui ne l’autorisent pas pose un vrai problème juridique, et la technique était plus coriace que prévu. Une bonne idée doit aussi être légale et faisable."
+          ]
+        }
+      ],
+      "terminus": false
+    },
+    {
+      "arret": 2,
+      "id": "arts-et-metiers",
+      "titre": "Ingénieur généraliste",
+      "libelle_court": "Arts et Métiers",
+      "annee": "2019",
+      "periode": "2019 – 2023",
+      "lieu": "Arts et Métiers · Aix-en-Provence",
+      "etape": 2,
+      "themes": [
+        "Formation",
+        "Entrepreneuriat",
+        "Data & IA"
+      ],
+      "trajet_express": false,
+      "initiative_billet": false,
+      "chiffres": [
+        {
+          "valeur": "2",
+          "libelle": "présidences : BDE et Junior-Entreprise"
+        }
+      ],
+      "lien": null,
+      "accroche": "L’école que je visais depuis toujours, pour sa fraternité autant que pour ses machines. J’y ai appris qu’un projet, ce sont d’abord des gens.",
+      "bulle_initiative": null,
+      "detail": {
+        "contexte": "Arts et Métiers, c’était l’école de mes rêves. Je la voulais pour sa formation d’ingénieur généraliste, mais surtout pour la cohésion presque fraternelle entre ses élèves.",
+        "action": "Le tronc commun d’ingénieur (maths, physique, supply chain), avec un penchant net pour l’entrepreneuriat. Deux projets phares : un réseau de neurones qui déduit la composition d’un métal à partir d’un essai de traction, et la conception d’une activité environnement pour la Junior-Entreprise.",
+        "structurant": "L’importance de l’humain. Une entreprise n’est pas une suite de chiffres et de process : ce sont des gens qui la font tourner. L’école m’a appris à penser à la fois technique, business et social.",
+        "differenciant": "Président du BDE puis de la Junior-Entreprise, j’ai côtoyé des dirigeants, chez L’Oréal par exemple, et des alumni très haut placés. J’y ai gagné une vraie aisance pour défendre une vision face à plus expérimenté que moi.",
+        "aime": "La cohésion entre élèves. Et le fait d’être au cœur d’un écosystème (élèves, alumni, entreprises) où chacun apporte quelque chose aux autres.",
+        "moins_aime": "J’attendais qu’on me pousse à monter en compétences, alors qu’ici c’était à moi d’aller chercher. J’ai appris à le faire par moi-même.",
+        "retenu": "Être bon techniquement ne suffit pas : un projet avance avec des gens, et un réseau bien entretenu empêche de se perdre."
+      },
+      "cartes_bonus": [
+        {
+          "id": "bde",
+          "titre": "Président du BDE",
+          "bulle": "Trois mois pour préparer l’arrivée de 150 nouveaux élèves.",
+          "texte": [
+            "Président du BDE, j’ai piloté la période d’intégration, un moment clé de la vie aux Arts et Métiers : trois mois de préparation, 150 élèves mobilisés pour accueillir les 150 nouveaux, et des activités chaque soir, tournées vers la culture et l’histoire de l’école.",
+            "Scénographie, logistique, équipes organisées en réseaux pour gagner en fluidité : de la gestion de projet grandeur nature.",
+            "Le reste de l’année, j’ai travaillé le lien entre élèves, anciens et école, avec des événements pensés pour que chacun y gagne quelque chose."
+          ]
+        }
+      ],
+      "terminus": false
+    },
+    {
+      "arret": 3,
+      "id": "heineken",
+      "titre": "Contrôle de gestion achats",
+      "libelle_court": "Heineken",
+      "annee": "2021",
+      "periode": "Août 2021 – févr. 2022",
+      "lieu": "Heineken · Amsterdam",
+      "etape": 2,
+      "themes": [
+        "Pro",
+        "Data & IA"
+      ],
+      "trajet_express": false,
+      "initiative_billet": false,
+      "chiffres": [
+        {
+          "valeur": "Niveau 3",
+          "libelle": "Anaplan Model Builder"
+        },
+        {
+          "valeur": "5 ans",
+          "libelle": "de projection stratégique des achats"
+        },
+        {
+          "valeur": "200+",
+          "libelle": "entités suivies dans le monde"
+        }
+      ],
+      "lien": null,
+      "accroche": "Stagiaire, je devais consolider des tableurs Excel. J’ai poussé mes formations plus loin que prévu, et c’est ce qui m’a permis de lancer des projets de bien plus grande ampleur.",
+      "bulle_initiative": null,
+      "detail": {
+        "contexte": "Chez Heineken Achats, nous suivions les achats et la consommation de commodités des entités opérationnelles du groupe, plus de 200 dans le monde.",
+        "action": "Au départ, consolider des tableurs Excel pour suivre les achats. Puis, une fois formé à Anaplan, construire un modèle de projection stratégique des achats sur 5 ans pour l’ensemble des entités. Le stage s’est prolongé par un CDI chez Keyrus.",
+        "structurant": "Aller vite sur les tâches confiées pour libérer du temps, puis demander à mes collègues comment les aider. C’est comme ça que je suis sorti du rôle prévu.",
+        "differenciant": "Anticiper un besoin de l’entreprise plutôt qu’attendre qu’on me le confie.",
+        "aime": "Voir mes collègues impressionnés par un travail qui me semblait tout à fait normal.",
+        "moins_aime": "Le Covid : j’ai surtout découvert Amsterdam depuis mon écran, loin de l’expérience des Pays-Bas que j’imaginais.",
+        "retenu": "Même stagiaire, on peut apporter une vraie plus-value, à condition d’aller la chercher."
+      },
+      "cartes_bonus": [
+        {
+          "id": "anaplan",
+          "titre": "Anaplan, niveau 3 au lieu du niveau 1",
+          "bulle": "La formation prévue s’arrêtait au niveau 1.",
+          "texte": [
+            "Heineken préparait sur trois ans sa migration vers Anaplan, un outil de planification. La formation prévue pour moi s’arrêtait au niveau 1 : j’ai aimé la logique de l’outil, entre Excel et VBA, et je suis allé jusqu’au niveau 3.",
+            "J’ai construit mes premiers modèles de planification des achats et les ai présentés à mon manager. De là est né un projet plus large : un modèle de prédiction des achats, pour inciter les entités à adopter l’outil.",
+            "Ce savoir-faire a fait la différence : le cabinet Keyrus m’a débauché en CDI, avant même la fin de mes études, pour implémenter Anaplan chez ses clients depuis le Portugal, en parallèle de la présidence de la Junior-Entreprise."
+          ]
+        }
+      ],
+      "terminus": false
+    },
+    {
+      "arret": 4,
+      "id": "amje",
+      "titre": "Président de la Junior-Entreprise",
+      "libelle_court": "Présidence de l’AMJE",
+      "annee": "2022",
+      "periode": "Janv. 2022 – juin 2023",
+      "lieu": "Arts et Métiers · Paris",
+      "etape": 2,
+      "themes": [
+        "Stratégie",
+        "Entrepreneuriat"
+      ],
+      "trajet_express": true,
+      "initiative_billet": false,
+      "chiffres": [
+        {
+          "valeur": "200 k€",
+          "libelle": "de chiffre d’affaires"
+        },
+        {
+          "valeur": "+50 %",
+          "libelle": "de panier moyen"
+        },
+        {
+          "valeur": "50",
+          "libelle": "projets"
+        }
+      ],
+      "lien": null,
+      "accroche": "J’ai appris à une Junior-Entreprise à reconnaître la valeur de son travail, et à la vendre à son prix. Au bout du chemin : meilleure Junior-Entreprise de France 2024.",
+      "bulle_initiative": null,
+      "detail": {
+        "contexte": "La Junior-Entreprise du campus de Paris : 30 consultants, organisés comme un cabinet de conseil sur 3 sites, avec un projet de restructuration en antennes sur les 8 campus de l’école. Un comité d’orientation stratégique d’anciens nous aidait à fixer le cap.",
+        "action": "J’ai repositionné nos offres autour de la valeur apportée aux clients, pour augmenter le panier moyen. Nos partenariats ont fortement porté ce repositionnement.",
+        "structurant": "Des partenariats qui ont porté notre positionnement : Bpifrance, des incubateurs industriels, l’école, des événements avec L’Oréal ou Saint-Gobain. Et un engagement total dans le mouvement CNJE, pour profiter de l’élan des autres Junior-Entreprises.",
+        "differenciant": "Une attention à l’humain plus qu’à la seule performance chiffrée. C’est cet équilibre, je crois, qui nous a valu le titre de 2024, obtenu en grande partie sur les résultats de notre mandat.",
+        "aime": "Lancer, structurer, puis voir l’équipe porter les projets sans moi.",
+        "moins_aime": "J’ai laissé le comité d’orientation stratégique fixer la direction à ma place, au lieu d’assumer la mienne. Et je n’ai pas eu le temps de lancer l’activité environnement que j’avais conçue : c’est chez Kanbios que je reprends l’idée.",
+        "retenu": "Une vision qu’on n’assume pas finit toujours par devenir celle de quelqu’un d’autre."
+      },
+      "cartes_bonus": [
+        {
+          "id": "virage-premium",
+          "titre": "Le virage premium",
+          "bulle": "Ce qui nous semblait être le b.a.-ba valait bien plus cher.",
+          "texte": [
+            "Au départ, nous sous-estimions ce que nous produisions. Études de faisabilité, prototypes : pour nous, c’était le b.a.-ba.",
+            "En réalité, il faut toute une infrastructure pour réaliser ces missions, et notre partenariat avec l’école nous la donnait. Nous avons repensé nos offres autour de cette valeur.",
+            "Résultat : un panier moyen en hausse de 50 %, et 100 k€ de chiffre d’affaires de plus que l’année précédente."
+          ]
+        }
+      ],
+      "terminus": false
+    },
+    {
+      "arret": 5,
+      "id": "ey",
+      "titre": "Consultant stratégie climat & ESG",
+      "libelle_court": "EY",
+      "annee": "2023",
+      "periode": "2023 – 2025",
+      "lieu": "EY · Paris",
+      "etape": 3,
+      "themes": [
+        "Pro",
+        "Climat & ESG",
+        "Stratégie"
+      ],
+      "trajet_express": true,
+      "initiative_billet": false,
+      "chiffres": [
+        {
+          "valeur": "1 500+",
+          "libelle": "sites industriels analysés"
+        },
+        {
+          "valeur": "10",
+          "libelle": "clients du CAC 40 accompagnés"
+        },
+        {
+          "valeur": "2",
+          "libelle": "leaders de l’énergie audités sur leurs émissions"
+        }
+      ],
+      "lien": null,
+      "accroche": "Mes premières vraies missions dans la transition, pour dix groupes du CAC 40. Plus de 1 500 sites industriels passés au crible, et des recommandations portées jusqu’aux dirigeants.",
+      "bulle_initiative": null,
+      "detail": {
+        "contexte": "Des groupes du CAC 40 face à des enjeux climatiques et sociaux globaux et complexes. Une équipe brillante et soudée, loin de l’image austère qu’on prête aux Big 4.",
+        "action": "Quatre grands types de missions : audits carbone et sociaux, conseil en stratégie ESG, analyse des risques climatiques à partir des scénarios du GIEC, et due diligences sociales sur des projets d’implantation. Sans oublier une étude des carburants d’aviation durables, modèle économique compris.",
+        "structurant": "Apprendre à présenter un même sujet à un responsable ESG et à un dirigeant : la différence est saisissante. Et lancer Happy Soil en parallèle, ce qui m’a obligé à gérer mon temps au cordeau.",
+        "differenciant": "Pousser mes analyses jusqu’au bout, puis les confronter à la vision de managers très expérimentés. Passer de la donnée brute à une recommandation qu’un comité exécutif peut trancher.",
+        "aime": "La diversité des missions, et des collègues extrêmement intelligents, au contact desquels j’ai énormément appris.",
+        "moins_aime": "Être un consultant parmi beaucoup d’autres, loin du développement commercial et des initiatives structurantes, qui arrivent tard dans une grande structure. J’ai compris que je m’épanouis là où l’on peut lancer tôt.",
+        "retenu": "J’ai quitté EY au moment où tout allait bien, par conviction : une décision se juge à ses raisons, pas à son résultat."
+      },
+      "cartes_bonus": [
+        {
+          "id": "fiches-automatisees",
+          "titre": "Les fiches de site, automatisées",
+          "bulle": "Le seul goulot qui restait : la signature des associés.",
+          "texte": [
+            "Chaque site analysé donnait lieu à une fiche Word, mise en page à la main, imprimée puis signée. Personne ne me l’avait demandé, mais j’ai écrit un programme Python qui reprend nos analyses Excel et produit la fiche prête à imprimer : recto-verso, noir et blanc, bien agencée.",
+            "Ce n’était pas un simple publipostage : la mise en forme dépendait des caractéristiques de chaque site."
+          ]
+        }
+      ],
+      "terminus": false
+    },
+    {
+      "arret": 6,
+      "id": "happy-soil",
+      "titre": "Happy Soil, fondateur",
+      "libelle_court": "Happy Soil",
+      "annee": "2024",
+      "periode": "2024",
+      "lieu": "En parallèle d’EY",
+      "etape": 3,
+      "themes": [
+        "Initiative",
+        "Entrepreneuriat",
+        "Climat & ESG"
+      ],
+      "trajet_express": true,
+      "initiative_billet": true,
+      "chiffres": [
+        {
+          "valeur": "150+",
+          "libelle": "ventes"
+        },
+        {
+          "valeur": "10",
+          "libelle": "fleuristes de quartier comme points de vente"
+        }
+      ],
+      "lien": null,
+      "accroche": "Avec un ami, nous avons transformé des biodéchets en fertilisant naturel, vendu chez les fleuristes de quartier. Plus de 150 ventes, et une vraie leçon de vente.",
+      "bulle_initiative": "Lancer une startup sans quitter son poste.",
+      "detail": {
+        "contexte": "L’idée est née d’une discussion avec un ami qui travaillait dans une ferme d’insectes : valoriser des biodéchets en fertilisant naturel. Nous avons structuré et lancé le projet ensemble, en 2024, en parallèle de mon poste chez EY.",
+        "action": "Étude du marché des fertilisants, business plan et positionnement, puis lancement en B2C et en B2B2C via dix fleuristes de quartier. En coulisses : tunnel de vente, modèle financier et chaîne logistique.",
+        "structurant": "Les modèles financiers et logistiques, qui ont guidé nos pivots. Puis la marche réglementaire : au-delà de 200 ventes, il fallait une autorisation de mise sur le marché de l’ANSES et s’y consacrer à plein temps. Nous nous sommes arrêtés là.",
+        "differenciant": null,
+        "aime": "Une aventure à deux, incroyable, où j’ai appris sur tous les fronts à la fois.",
+        "moins_aime": "Nous avions le même profil, et se répartir les tâches était compliqué. J’en ai retenu qu’une association gagne à réunir des profils complémentaires.",
+        "retenu": "Un client achète d’abord ce que le produit lui apporte, pas l’histoire de deux amis marseillais qui lancent un projet écolo."
+      },
+      "cartes_bonus": [],
+      "terminus": false
+    },
+    {
+      "arret": 7,
+      "id": "asie",
+      "titre": "L’Asie du Sud-Est, sac au dos",
+      "libelle_court": "Asie du Sud-Est",
+      "annee": "2025",
+      "periode": "2025",
+      "lieu": "Un peu partout en Asie du Sud-Est",
+      "etape": 4,
+      "themes": [
+        "Vie",
+        "Projet perso",
+        "Data & IA",
+        "Entrepreneuriat"
+      ],
+      "trajet_express": false,
+      "initiative_billet": false,
+      "chiffres": [
+        {
+          "valeur": "6 mois",
+          "libelle": "sac au dos"
+        },
+        {
+          "valeur": "6",
+          "libelle": "pays traversés"
+        },
+        {
+          "valeur": "150+",
+          "libelle": "candidatures envoyées par mon robot"
+        }
+      ],
+      "lien": null,
+      "accroche": "Un rêve de césure que le Covid avait mis sur pause, réalisé dès que possible. Six mois sac au dos, six pays, et deux idées dans les bagages.",
+      "bulle_initiative": null,
+      "detail": {
+        "contexte": "C’était le projet de mon année de césure, annulé pour cause de pandémie. Je ne l’ai jamais abandonné : début 2025, je suis parti.",
+        "action": "Thaïlande, Malaisie, Singapour, Vietnam, Laos, Indonésie. Et comme je ne sais pas rester sans rien faire, j’ai commencé à développer deux idées en chemin.",
+        "structurant": "Pas vraiment le sujet : j’étais en voyage.",
+        "differenciant": "Probablement le seul routard qui codait entre deux plages.",
+        "aime": "Accomplir enfin un projet de vie que la pandémie m’avait refusé.",
+        "moins_aime": "Le retour.",
+        "retenu": "Un rêve mis sur pause n’est pas un rêve abandonné."
+      },
+      "cartes_bonus": [
+        {
+          "id": "robot-candidatures",
+          "titre": "Un robot pour mes candidatures",
+          "bulle": "150 candidatures pour prendre le pouls du marché.",
+          "texte": [
+            "En route, j’ai peaufiné un script Python, recyclé d’un ancien projet, qui remplissait automatiquement les formulaires de candidature. Pour adapter le CV à chaque offre, je suis passé aux derniers modèles d’IA, bien plus simples. De quoi m’épargner une tâche fastidieuse, et préparer mon retour sereinement.",
+            "J’ai envoyé plus de 150 candidatures, sur des postes très différents, pour voir comment le marché répondait. Grande surprise : un ingénieur avec deux ans d’expérience ne décroche pas de poste de direction financière."
+          ]
+        },
+        {
+          "id": "app-puericulture",
+          "titre": "Une app de location de puériculture",
+          "bulle": "Une idée tirée d’une liste qui en compte plusieurs centaines.",
+          "texte": [
+            "Je tiens depuis 2013 une liste d’idées de business, plusieurs centaines aujourd’hui. Quand ma sœur était enceinte, l’une d’elles m’a sauté aux yeux : louer les objets de puériculture qui ne servent que quelques mois.",
+            "J’ai développé l’app et travaillé les pivots possibles, les modèles économiques et les canaux de développement. Ce qui m’a freiné : il fallait m’y consacrer à 100 %, dans un univers où je ne me voyais pas évoluer pleinement. Je la garde au chaud pour le jour où je trouverai un associé. On en parle autour d’un café ?"
+          ]
+        }
+      ],
+      "terminus": false
+    },
+    {
+      "arret": 8,
+      "id": "kanbios",
+      "titre": "Stratégie data ESG",
+      "libelle_court": "Kanbios",
+      "annee": "2025",
+      "periode": "2025 – aujourd’hui",
+      "lieu": "Kanbios · Paris, en mission chez Groupe BPCE",
+      "etape": 3,
+      "themes": [
+        "Stratégie",
+        "Data & IA",
+        "Climat & ESG"
+      ],
+      "trajet_express": true,
+      "initiative_billet": false,
+      "chiffres": [
+        {
+          "valeur": "2",
+          "libelle": "hubs de données : externes et géospatial"
+        },
+        {
+          "valeur": "1",
+          "libelle": "offre de conseil data ESG créée"
+        },
+        {
+          "valeur": "1",
+          "libelle": "livre blanc publié"
+        }
+      ],
+      "lien": null,
+      "accroche": "Je suis venu apprendre le produit digital. J’y ai trouvé une mission taillée pour moi, puis l’élan pour créer la business unit data ESG de mon cabinet.",
+      "bulle_initiative": null,
+      "detail": {
+        "contexte": "En mission au centre de services data du Groupe BPCE, en pleine restructuration pour préparer l’arrivée de l’IA, dont la data est le socle. Côté cabinet, Kanbios se réorganisait par marchés.",
+        "action": "J’ai monté un hub d’acquisition de données externes, pour mutualiser les achats et servir les données comme des produits, jusqu’à préparer une data marketplace. J’ai aussi cadré le hub géospatial du groupe : risques climatiques, géomarketing, immobilier.",
+        "structurant": "Repenser la place de la data dans un groupe mutualiste, où chaque projet central doit prouver son retour sur investissement face aux régions. Et, côté cabinet, m’insérer dans la logique par marchés avec un axe transverse : l’ESG.",
+        "differenciant": "Chez le client, une cadence de startup : des POC livrés vite, qui ont ramené un projet d’un an à un choix de solution en trois mois. Au cabinet, l’envie de construire une offre plutôt que de m’en tenir à ma mission.",
+        "aime": "La confiance, des deux côtés : des sujets très larges de structuration et de stratégie chez le client, un cabinet qui m’a écouté dès le premier jour. Le tout sur de la data ESG et climatique, en plein dans mes sujets.",
+        "moins_aime": "Mener la mission et la création de la business unit de front a dilué mon temps sur la seconde. Et j’ai appris qu’en grand groupe, aller vite ne suffit pas : il faut aussi aller chercher chaque budget.",
+        "retenu": "Un bon projet ne suffit pas : sans champions, sans budget et sans les bons dirigeants à ses côtés, on ne fait pas bouger les lignes seul."
+      },
+      "cartes_bonus": [
+        {
+          "id": "bu-data-esg",
+          "titre": "La business unit data ESG",
+          "bulle": "L’activité environnement que je n’avais pas pu lancer à la Junior-Entreprise.",
+          "texte": [
+            "Quand Kanbios s’est réorganisé par marchés, j’ai proposé un axe transverse sur l’ESG, en commençant par la data ESG : étude de marché, offre, plan de lancement sur 8 mois.",
+            "La business unit est lancée : premières missions chez le Groupe BPCE et un premier livre blanc. Reste à convertir les prochains leads : la suite s’écrit en ce moment."
+          ]
+        },
+        {
+          "id": "shedly",
+          "titre": "Shedly",
+          "bulle": "Ce qu’un cabinet sait vraiment est dans la tête de ses consultants.",
+          "texte": [
+            "Pour un article ou une offre, un cabinet sollicite toujours les mêmes voix, et le reste de son savoir dort dans les missions. Shedly fait émerger qui sait quoi, recueille ce que chacun sait en un quart d’heure d’interview menée par l’IA, et en tire une prise de parole à plusieurs voix.",
+            "Au fil des sujets, le cabinet construit la carte de ce que ses consultants savent vraiment. Je le développe seul, de bout en bout, en parallèle de mon CDI, depuis l’été 2026 ; la V1 se prépare pour ses premiers pilotes."
+          ]
+        }
+      ],
+      "terminus": false
+    },
+    {
+      "arret": 9,
+      "id": "terminus",
+      "titre": "Terminus · Marseille",
+      "libelle_court": "Terminus Marseille",
+      "annee": "2026",
+      "periode": "2026",
+      "lieu": "Marseille",
+      "etape": 5,
+      "themes": [
+        "Initiative",
+        "Data & IA"
+      ],
+      "trajet_express": true,
+      "initiative_billet": false,
+      "terminus": true,
+      "chiffres": [
+        {
+          "valeur": "75+",
+          "libelle": "acteurs cartographiés"
+        }
+      ],
+      "lien": null,
+      "accroche": null,
+      "bulle_initiative": null,
+      "detail": {
+        "contexte": null,
+        "action": null,
+        "structurant": null,
+        "differenciant": null,
+        "aime": null,
+        "moins_aime": null,
+        "retenu": null
+      },
+      "cartes_bonus": [
+        {
+          "id": "recherche-emploi",
+          "titre": "Ma recherche d’emploi, traitée comme un lancement produit",
+          "bulle": "Les coulisses de l’outil qui m’a mené jusqu’à vous.",
+          "texte": [
+            "Après les 150 candidatures du voyage, j’ai changé de méthode. Je cherche une startup environnement à Aix-Marseille : j’ai donc monté un vrai entonnoir, pour découvrir, qualifier, cibler et entrer en relation.",
+            "Concrètement : plus de 75 acteurs cartographiés et notés sur une grille maison, un CRM dans Notion, et des systèmes de veille automatisés, des newsletters aux pages LinkedIn. Le tout construit avec Claude."
+          ]
+        }
+      ]
+    }
+  ]
+}

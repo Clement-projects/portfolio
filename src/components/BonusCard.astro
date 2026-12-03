@@ -1,0 +1,18 @@
+---
+import type { CarteBonus } from '../lib/content';
+import Icon from './Icon.astro';
+/** Carte bonus : une initiative cachée. Elle s'ouvre (clic, Entrée, Espace) et se composte. */
+interface Props { carte: CarteBonus; year: string; dark?: boolean }
+const { carte, year, dark = false } = Astro.props;
+---
+<details class:list={['bonus', { 'bonus-dark': dark }]} data-compost={`carte:${carte.id}`}>
+  <summary class="bonus-head">
+    <span class="bonus-mark lbl"><span class="when-todo">✦ À composter</span><span class="when-done">✦ Composté · {year}</span></span>
+    <span class="bonus-title ttl">{carte.titre}</span>
+    {carte.bulle && <span class="bonus-bulle">{carte.bulle}</span>}
+    <span class="bonus-chev"><Icon name="chev" size={16} /></span>
+  </summary>
+  <div class="bonus-body">
+    {carte.texte.map((p) => <p>{p}</p>)}
+  </div>
+</details>

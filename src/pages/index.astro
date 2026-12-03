@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Voyage from '../components/Voyage.astro';
+import Terminus from '../components/Terminus.astro';
+import TicketDialog from '../components/TicketDialog.astro';
+import { billets } from '../lib/content';
+---
+<Base>
+  <div class="sky" aria-hidden="true"><div class="sky-dawn"></div><div class="sun"></div></div>
+  <Nav />
+  <main id="contenu" tabindex="-1">
+    <Hero />
+    <Voyage />
+    <Terminus />
+  </main>
+  {billets.map((b) => <TicketDialog billet={b} />)}
+  <div class="toast" role="status" aria-live="polite" popover="manual" data-toast></div>
+  <script>
+    import '../scripts/main';
+  </script>
+</Base>

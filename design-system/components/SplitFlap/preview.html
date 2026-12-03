@@ -1,0 +1,12 @@
+<!-- @dsCard group="Panneau" height=170 subtitle="Clapets clairs du panneau des départs" -->
+<div class="ds-root" style="display:flex;flex-direction:column;gap:10px;padding:20px;width:240px;box-sizing:border-box">
+ <span class="eyebrow">DÉPARTS → MARSEILLE</span>
+ <div class="flaps" id="year" aria-label="Année 2024"><span class="flap year">2</span><span class="flap year">0</span><span class="flap year">2</span><span class="flap year">4</span></div>
+ <span class="lbl">ÉTAPE 4/6</span>
+ <div class="flaps" style="gap:2px" aria-label="Entreprendre"><span class="flap word">E</span><span class="flap word">N</span><span class="flap word">T</span><span class="flap word">R</span><span class="flap word">E</span><span class="flap word">P</span><span class="flap word">R</span><span class="flap word">E</span><span class="flap word">N</span><span class="flap word">D</span><span class="flap word">R</span><span class="flap word">E</span></div>
+</div>
+<script>
+(function(){var t=document.querySelectorAll('#year .flap'),y=['2024','2025'],i=0;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+setInterval(function(){i=1-i;t.forEach(function(el,k){setTimeout(function(){if(el.textContent!==y[i][k]){el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');setTimeout(function(){el.textContent=y[i][k]},190)}},k*45)})},2600);})();
+</script>

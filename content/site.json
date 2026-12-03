@@ -1,0 +1,34 @@
+{
+  "version": "2026-12-02",
+  "langue": "fr",
+  "meta": {
+    "titre_page": "Clément Schuler · Stratégie climat, data et entrepreneuriat",
+    "description": "Ingénieur Arts et Métiers, stratège climat & data, ancien fondateur. Un portfolio en forme de voyage en train, avec un terminus à Marseille."
+  },
+  "accueil": {
+    "accroche": "Les meilleures actions ESG devraient être les meilleurs investissements.",
+    "qui_quoi_ou": "Ingénieur Arts et Métiers, stratège climat & data, ancien fondateur. Je cherche à rejoindre une startup environnement à Aix-Marseille, comme bras droit ou en stratégie.",
+    "invitation": "Montez à bord : 8 arrêts, 5 étapes, un terminus à Marseille. Onze initiatives se cachent en route : à vous de les composter.",
+    "salutation_personnalisee": "Bonjour l’équipe {entreprise}",
+    "salutation_defaut": null
+  },
+  "terminus": {
+    "titre": "Et maintenant, on en parle ?",
+    "texte": "Je cherche à rejoindre une startup environnement à Aix-Marseille, comme bras droit ou en stratégie. J’y apporte ce que vous venez de traverser : lancer, structurer, et embarquer les gens avec moi.",
+    "pourquoi_ce_site": "J’avais envie de raconter ce que j’ai fait, et pourquoi, mieux qu’un CV ne le permet. Et je l’avoue, ça m’amusait beaucoup. Si vous êtes arrivé jusqu’ici, il a rempli son rôle."
+  },
+  "contact": {
+    "email": "clement.schuler@gadz.org",
+    "linkedin": "https://www.linkedin.com/in/cl%C3%A9ment-schuler/",
+    "formulaire": null,
+    "cv_pdf": "assets/CV_Clement_Schuler.pdf",
+    "photo": "assets/photo.jpg"
+  },
+  "pied_de_page": "Ce site a été conçu avec Claude.",
+  "goatcounter": null,
+  "v2": {
+    "quiz": null,
+    "bibliotheque": null,
+    "en_dehors_du_bureau": null
+  }
+}

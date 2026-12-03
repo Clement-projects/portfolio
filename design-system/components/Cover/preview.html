@@ -1,0 +1,29 @@
+<!-- @dsCard height=336 -->
+<div class="cover">
+<style>
+.cover{position:relative;width:960px;height:336px;background:var(--paper);overflow:hidden;font-family:var(--font-body)}
+.cover svg{position:absolute;left:0;top:24px;width:960px;height:112px}
+.cover .accent{fill:var(--accent)}.cover .ink{fill:var(--ink)}.cover .soft{fill:var(--soft)}.cover .sky{fill:var(--sky-top)}.cover .ground{fill:var(--paper)}
+.cover .clip{rx:var(--radius-ticket)}
+.cover .name{position:absolute;left:40px;right:40px;top:168px;margin:0;font-family:var(--font-title);font-weight:600;font-size:58px;line-height:.95;letter-spacing:-0.01em;color:var(--ink)}
+.cover .tag{position:absolute;left:40px;top:286px;margin:0;font-size:14px;color:var(--muted)}
+</style>
+<svg viewBox="0 0 960 112" aria-hidden="true">
+<!-- blocks: accent 40→520 (5×space-24) · ink 520→712 (2×space-24) · soft 712→872 (space-24+space-16) · sky-top 872→bleed ; height 112 (space-24+space-4)
+     arrangement: a ticket strip — unequal bands flush side by side, left corners radius-ticket, bleeding off the right edge
+     pattern: literal motif "ticket" (README: « Le billet est la forme signature ») → perforation notches, half-discs cut in the ground at each seam, top and bottom (6 units)
+     scales: space-24, space-16, space-4; radius-ticket (14px) for the strip corners, notch radius 14px = radius-ticket -->
+<defs><clipPath id="strip"><rect class="clip" x="40" y="0" width="960" height="112"/></clipPath></defs>
+<g clip-path="url(#strip)">
+<rect class="accent" x="40" y="0" width="480" height="112"/>
+<rect class="ink" x="520" y="0" width="192" height="112"/>
+<rect class="soft" x="712" y="0" width="160" height="112"/>
+<rect class="sky" x="872" y="0" width="88" height="112"/>
+</g>
+<circle class="ground" cx="520" cy="0" r="14"/><circle class="ground" cx="520" cy="112" r="14"/>
+<circle class="ground" cx="712" cy="0" r="14"/><circle class="ground" cx="712" cy="112" r="14"/>
+<circle class="ground" cx="872" cy="0" r="14"/><circle class="ground" cx="872" cy="112" r="14"/>
+</svg>
+<h1 class="name">Design system ·<br>Portfolio Clément Schuler</h1>
+<p class="tag">Un voyage en train, imprimé sur papier crème.</p>
+</div>

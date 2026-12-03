@@ -1,0 +1,28 @@
+---
+import { nom, site } from '../lib/content';
+/** Formulaire « Proposer un échange ». Si site.json > contact.formulaire contient l'adresse d'un service
+ *  (Formspree par exemple), le message y est envoyé ; sinon il s'ouvre dans la messagerie du visiteur. */
+const endpoint = site.contact.formulaire ?? null;
+const email = site.contact.email;
+---
+{(endpoint || email) && (
+  <form class="contact-form" data-contact data-email={email} data-nom={nom.split(' ')[0]} data-endpoint={endpoint ?? ''}
+    action={endpoint ?? `mailto:${email}`} method="post" enctype={endpoint ? undefined : 'text/plain'}>
+    <div class="cf-head">
+      <h3 class="ttl cf-title">Proposer un échange</h3>
+      <p class="cf-intro">Laissez-moi vos coordonnées, je vous rappelle pour en parler de vive voix.</p>
+    </div>
+    <div class="cf-grid">
+      <label class="cf-field"><span class="lbl">Nom</span><input name="nom" required autocomplete="name" /></label>
+      <label class="cf-field"><span class="lbl">Entreprise</span><input name="entreprise" autocomplete="organization" /></label>
+      <label class="cf-field"><span class="lbl">E-mail</span><input name="email" type="email" required autocomplete="email" /></label>
+      <label class="cf-field"><span class="lbl">Téléphone <span class="cf-opt">(facultatif)</span></span><input name="telephone" type="tel" autocomplete="tel" /></label>
+      <label class="cf-field cf-wide"><span class="lbl">Message <span class="cf-opt">(facultatif)</span></span><textarea name="message" rows="3"></textarea></label>
+      <input class="cf-trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    </div>
+    <div class="cf-foot">
+      <button type="submit" class="btn on-dark">Envoyer ma demande</button>
+      <p class="cf-status" role="status" data-contact-status></p>
+    </div>
+  </form>
+)}

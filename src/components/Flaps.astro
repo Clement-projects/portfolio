@@ -1,0 +1,19 @@
+---
+/** Rangée de clapets (panneau des départs). Rendu statique ; scripts/flaps.ts les anime. */
+interface Props { text: string; length: number; size: 'year' | 'word' | 'mini'; label: string; name: string }
+const { text, length, size, label, name } = Astro.props;
+const chars = (text + ' '.repeat(length)).slice(0, length).split('');
+---
+<div class={`sf-row sf-${size}`} data-flaps={name} data-len={length}>
+  <span class="sr-only" data-flaps-text>{label} {text.trim()}</span>
+  <span class="sf-tiles" aria-hidden="true">
+    {chars.map((c) => (
+      <span class="sf">
+        <span class="sf-h sf-t"><span class="sf-g">{c}</span></span>
+        <span class="sf-h sf-b"><span class="sf-g">{c}</span></span>
+        <span class="sf-h sf-t sf-fold"><span class="sf-g">{c}</span></span>
+        <span class="sf-h sf-b sf-fall"><span class="sf-g">{c}</span></span>
+      </span>
+    ))}
+  </span>
+</div>

@@ -1,6 +1,12 @@
 # Portfolio de Clément Schuler — Spécification
 
-Version du 30/11/2026. Ce document décrit le site à construire. La référence visuelle et comportementale est le prototype `reference/prototype-v2.dc.html` (format « Design Component » de Claude : du HTML + une classe JS `Component` dont `renderVals()` calcule les styles). **On ne réutilise pas ce fichier tel quel** : on s'en sert pour retrouver les couleurs, les tailles, les animations et les règles de défilement, puis on recode proprement.
+Version du 02/12/2026. Ce document décrit le site à construire. Il remplace la version du 30/11/2026, écrite avant le changement de structure du contenu (9 arrêts, 5 étapes, initiatives en cartes bonus).
+
+**Ordre de priorité des sources** : en cas de désaccord, `content/*.json` (le contenu et son format) l'emporte sur ce document, qui l'emporte sur le prototype.
+
+La référence visuelle et comportementale est le prototype `reference/prototype-v2.dc.html` (format « Design Component » de Claude : du HTML + une classe JS `Component` dont `renderVals()` calcule les styles). **On ne réutilise pas ce fichier tel quel** : on s'en sert pour retrouver les couleurs, les tailles, les animations et les règles de défilement (`onWheel`, `_stepBy`, `exitStage`, amortissement de `q`, méthodes `tile`/`tick` des clapets), puis on recode proprement. Le prototype contient un ancien contenu (17 billets, 6 étapes, 8 initiatives) : seul son comportement fait foi, pas ses textes ni ses nombres.
+
+Le dossier `design-system/` est la source de vérité visuelle (tokens, composants CSS, vocabulaire).
 
 ## 1. Objectif
 
@@ -8,13 +14,15 @@ Un site-CV d'une seule page, mis en lien dans les candidatures de Clément. Cibl
 
 ## 2. Direction artistique : le voyage en train
 
-- **Métaphore** : le parcours est un voyage. Chaque expérience est un **arrêt** (17 au total), présenté comme un **billet de train**. Les arrêts sont regroupés en **6 étapes** (Formation, Engagement, Conseil, Entreprendre, Data & ESG, Cap sur Marseille). Le **terminus est Marseille**.
+- **Métaphore** : le parcours est un voyage. Chaque expérience est un **arrêt**, présenté comme un **billet de train**. Le voyage compte **9 arrêts** : 8 billets et le **Terminus Marseille** (billet marqué `terminus: true`). Les arrêts sont regroupés en **5 étapes** (définies dans `billets.json > etapes` : Formation, Arts et Métiers, Expériences pro, Voyage, Cap sur Marseille). Aucun de ces nombres n'est écrit en dur : tout se calcule à partir des données.
 - **Panneau à clapets** (façon tableau des départs Solari, en version claire) : il affiche l'année et l'étape du billet en cours. Chaque caractère est un clapet coupé en deux qui bascule (moitié haute qui tombe, moitié basse qui se pose).
-- **Billets compostés** : 8 billets cachent une initiative. Ils portent un tampon en pointillés « À COMPOSTER ✦ ». Ouvrir le billet le composte (tampon rouge « COMPOSTÉ ✦ année »), et un compteur « X / 8 billets compostés » avance.
-- **Gimmick discret** : un mini Rubik's cube de 15 px à côté du compteur, dont les cases se colorent avec les billets compostés. Rien de plus.
+- **Initiatives à composter** : les initiatives ne sont pas des billets. Ce sont des **cartes bonus** (`billet.cartes_bonus[]`) cachées dans le billet déplié, plus les billets qui sont eux-mêmes une initiative (`initiative_billet: true`, aujourd'hui Happy Soil). Total aujourd'hui : 10 cartes + 1 billet = **11 initiatives**. Chaque initiative découverte est **compostée** (tampon « COMPOSTÉ ✦ année ») et fait avancer le compteur « ✦ X / N initiatives compostées ».
+- **Gimmick discret** : un mini Rubik's cube de 15 px (9 cases) à côté du compteur. Ses cases se colorent au fil des initiatives compostées, proportionnellement (`round(X × 9 / N)` cases), et il est complet quand tout est trouvé. Rien de plus.
 - **Ton** : vouvoiement, chaleureux, humour « timide 4 sur 5 ». Transparence : chaque billet dit ce que Clément a aimé et moins aimé, sans jamais critiquer un employeur ou un client.
 
 ### Couleurs (palette Terracotta)
+
+Les valeurs exactes sont dans `design-system/tokens.json`. Rappel :
 
 | Rôle | Valeur |
 |---|---|
@@ -28,7 +36,7 @@ Un site-CV d'une seule page, mis en lien dans les candidatures de Clément. Cibl
 | Ciel, plein jour | `linear-gradient(180deg,#E3ECEF 0%,#EFEDE8 42%,#F7F2EA 75%,#EEE0CF 100%)` |
 | Ciel, aube | `linear-gradient(180deg,#F7D7C0 0%,#F6E3D3 38%,#F2EAE1 72%,#EAD6C2 100%)` |
 
-**Règle d'or : la terracotta est réservée à l'essentiel.** Elle sert uniquement aux boutons d'action (« Monter à bord », « Me contacter »), aux tampons, à la gare en cours dans la frise, à l'étiquette « VOUS ÊTES ICI » et au repère « Initiative ». Tout le reste est neutre.
+**Règle d'or : la terracotta est réservée à l'essentiel.** Elle sert uniquement aux boutons d'action principaux (« Monter à bord », « Me contacter », un seul par écran), aux tampons, à la gare en cours dans le panneau, à l'étiquette « VOUS ÊTES ICI » et au repère « ✦ Initiative ». Tout le reste est neutre.
 
 ### Typographie (« Billet imprimé »)
 
@@ -40,24 +48,25 @@ Un site-CV d'une seule page, mis en lien dans les candidatures de Clément. Cibl
 
 ### Formes
 
-- Arrondis modestes : 6, 10, 16 et 20 px. Là où `corner-shape: squircle` est pris en charge, l'utiliser (amélioration progressive) avec des rayons un peu plus grands.
+- Arrondis modestes : 6, 10, 14 (billets), 16 et 20 px. Là où `corner-shape: squircle` est pris en charge, l'utiliser (amélioration progressive) avec des rayons un peu plus grands.
 - Billets : papier crème, encoches de perforation en haut et en bas de la ligne qui sépare le corps du talon (masque CSS à deux `radial-gradient`), talon séparé par des pointillés, code-barres en `repeating-linear-gradient`.
-- Verre (`backdrop-filter`) uniquement pour la barre de navigation, le panneau de la frise et les billets empilés. Le billet en cours est opaque.
+- Verre (`backdrop-filter`) uniquement pour la barre de navigation, le panneau de la frise, les billets empilés et le sélecteur de trajet. Le billet en cours est opaque.
 
 ## 3. Structure de la page
 
-1. **Barre de navigation** (verre) : nom, liens « Le voyage », « Pause ludique », « Bibliothèque », bouton secondaire « CV PDF », bouton principal « Me contacter » (mailto).
-2. **Accueil** : salutation personnalisable (« Bonjour l'équipe [Entreprise] », voir § 7), accroche, ligne « qui / quoi / où », invitation au voyage, boutons « Monter à bord » et « Pause ludique · 1 min », photo.
-3. **Sélecteur de trajet** : « Trajet complet (17) / Trajet express (6) » en sélecteur à pastille qui glisse. Lien discret « Filtrer par thème ⌄ » qui déplie des étiquettes de filtre (fonction secondaire, à ne pas mettre en avant).
+1. **Barre de navigation** (verre) : nom, lien « Le voyage », bouton secondaire « CV PDF » (si `contact.cv_pdf`), bouton principal « Me contacter » (mailto). Les liens « Pause ludique » et « Bibliothèque » n'apparaissent que lorsque la section correspondante de `site.json > v2` est renseignée.
+2. **Accueil** : salutation personnalisable (voir § 7), accroche (`accueil.accroche`, H1), ligne « qui / quoi / où » (`accueil.qui_quoi_ou`), invitation au voyage (`accueil.invitation`), bouton « Monter à bord », photo (`contact.photo`). Le bouton « Pause ludique · 1 min » n'apparaît que si `v2.quiz` est renseigné.
+3. **Sélecteur de trajet** : « Trajet complet (9) / Trajet express (5) » en sélecteur à pastille qui glisse (nombres calculés). Lien discret « Filtrer par thème ⌄ » qui déplie des étiquettes de filtre (fonction secondaire, à ne pas mettre en avant). La liste des thèmes est tirée des billets.
 4. **Le voyage** : scène plein écran (voir § 4).
-5. **Terminus** : carte sombre « Et maintenant, on en parle ? » avec « Me contacter », LinkedIn, CV PDF.
-6. Sections à venir (hors V1 si le contenu n'est pas prêt) : Pause ludique (quiz), Bibliothèque, En dehors du bureau.
+5. **Terminus Marseille** : carte sombre avec `site.json > terminus` (titre « Et maintenant, on en parle ? », texte), la carte bonus du billet terminus, puis les boutons « Me contacter » (mailto), « LinkedIn » et « CV PDF ». Un bouton dont la valeur est `null` est masqué. Sous les boutons, un formulaire **« Proposer un échange »** (nom, entreprise, e-mail, téléphone facultatif, message facultatif) : le visiteur laisse ses coordonnées pour être rappelé. Le numéro de Clément n'est jamais publié. La note `pourquoi_ce_site` est affichée discrètement sous la carte, suivie du pied de page (`pied_de_page`).
+6. **Sections V2** (Pause ludique / quiz, Bibliothèque, En dehors du bureau) : non affichées tant que `site.json > v2.*` vaut `null`, mais la structure du code doit pouvoir les accueillir sans refonte.
 
 ## 4. Le voyage : un geste, un billet
 
 C'est le cœur du site et la partie la plus délicate. Reproduire fidèlement le comportement du prototype.
 
-- **Scène** : une section haute d'un écran (`100dvh`). À gauche, le **panneau de la frise** (230 px, verre, centré verticalement) : « DÉPARTS → MARSEILLE », l'année en 4 clapets, « ÉTAPE n/6 » et l'étape en 12 clapets, la liste des 6 étapes (pastille terracotta sur l'étape en cours, pleines pour les étapes passées), le compteur de billets compostés avec le mini cube. À droite, les **billets empilés**. Sur le bord droit : flèches ↑ ↓, réglette cliquable des arrêts (initiatives teintées), compteur « 05/17 », lien « Aller au terminus → ».
+- **Scène** : une section haute d'un écran (`100dvh`). À gauche, le **panneau de la frise** (≈ 230 px, verre, centré verticalement) : « DÉPARTS → MARSEILLE », l'année en 4 clapets, « ÉTAPE n/5 » et l'étape en **15 clapets**, la liste des 5 étapes (pastille terracotta sur l'étape en cours, pleines pour les étapes passées), le compteur d'initiatives compostées avec le mini cube. À droite, les **billets empilés**. Sur le bord droit : flèches ↑ ↓, réglette cliquable des arrêts (arrêts contenant une initiative teintés), compteur « 05/09 », lien « Aller au terminus → ».
+- **Nom de l'étape sur les clapets** : en capitales, 15 caractères au plus (la longueur de « ARTS ET MÉTIERS », qui fixe le nombre de clapets). Si `etape.nom` dépasse 15 caractères, on utilise `etape.nom_panneau` (aujourd'hui « Cap Marseille » pour « Cap sur Marseille »). Le nom court est complété par des clapets vides.
 - **Entrée et sortie** : la page défile normalement jusqu'à la scène. Quand la scène atteint le haut de l'écran, le défilement de la page se fige et les gestes pilotent les billets. Au-delà du dernier billet, la page reprend son défilement vers le terminus ; avant le premier, elle remonte vers l'accueil.
 - **Un geste = un billet** :
   - molette ou trackpad : un geste est une suite d'événements `wheel` sans pause de plus de 180 ms ; dès que le cumul dépasse ~24 px, on passe d'un billet et on ignore le reste du geste (fin d'élan du trackpad). Un nouveau geste est reconnu soit après une pause de 180 ms, soit quand l'amplitude remonte nettement (plus de 1,8 fois la précédente et plus de 30 px) au moins 260 ms après le début du geste ;
@@ -66,71 +75,122 @@ C'est le cœur du site et la partie la plus délicate. Reproduire fidèlement le
   - clic sur un billet empilé : y aller ; clic sur le billet en cours : l'ouvrir.
 - **Animation** : une position continue `q` suit la cible avec un amortissement (`q += (cible − q) × 0,14` par image). Toute la mise en page est calculée à partir de `q`, ce qui donne des transitions fluides et interruptibles.
 - **Empilement** : le billet en cours fait au moins la hauteur du panneau (environ 440 px) et occupe le centre. Les billets passés s'empilent au-dessus, les suivants en dessous. On n'en voit qu'une tranche de 11 px décalée, un peu plus petite à chaque rang (échelle −4 %), et ils s'effacent au-delà de 5 rangs. Le contenu du billet en cours (étiquettes de thème, accroche, chiffres, « Ouvrir le billet », voiture et place) se déroule avec l'expansion ; les billets compacts n'affichent que l'arrêt, l'étape, le titre et l'année.
+- **Talon** : voiture = numéro de l'étape, place = numéro de l'arrêt sur deux chiffres (« Voiture 3 · place 05 »), année, code-barres.
+- **Tampon sur le billet** : tant qu'un billet contient au moins une initiative non compostée (carte bonus ou billet-initiative), il porte le tampon en pointillés « À COMPOSTER ✦ ». Quand toutes ses initiatives sont compostées, il porte le tampon plein « COMPOSTÉ ✦ année ». Un billet sans initiative n'a pas de tampon.
+- **Billet-initiative** (`initiative_billet: true`) : sa `bulle_initiative` s'affiche en aperçu sur le billet en cours, avec le repère « ✦ Initiative ».
+- **Billet terminus** (`terminus: true`) : dernier billet de la pile, dans une variante « TERMINUS · MARSEILLE ». Il n'a ni accroche ni rubriques : il montre ses chiffres et l'aperçu de sa carte bonus. Ouvert, il donne un billet déplié réduit (chiffres, carte bonus, boutons de contact).
 - **Panneau** : les clapets basculent vers l'année et l'étape du billet en cours (190 ms par clapet, cascade de 45 ms de gauche à droite, directement sur le bon caractère).
 - **Consigne** : au premier passage, une pastille « Un geste, un billet : molette, glisser ou flèches ↑ ↓ » s'affiche en bas et disparaît au premier geste.
-- **Mobile** (< 760 px) : le panneau devient une barre fine en haut de la scène (année en clapets, étape, progression). Les billets prennent toute la largeur, le talon passe au-dessus.
+- **Mobile** (< 760 px) : le panneau devient une barre fine en haut de la scène (année en clapets, étape, progression). Les billets prennent toute la largeur ; le talon passe sous le corps, sur une ligne (au-dessus dans le billet déplié).
+- **Écran trop bas** (< 520 px de haut) ou **sans JavaScript** : les billets s'affichent en simple liste lisible.
 
 ## 5. Le billet déplié
 
 S'ouvre au clic sur le billet en cours (fenêtre modale par-dessus la page, voile léger). Il a la forme d'un grand billet :
 
-- **Bandeau** sombre en haut (reste visible au défilement) : « BILLET N° 11 · ALLER SIMPLE », l'étape, bouton fermer.
-- **Corps** : trajet « DÉPART 2023 → ARRIVÉE 2025 » avec le lieu ; « DESTINATION » et le titre en grand ; une rangée de champs (classe, thèmes, arrêt) ; l'accroche ; les chiffres en champs ; les six rubriques en cases sur deux colonnes (le contexte, ce que j'ai fait, ce qui a été structurant, ce qui m'a différencié, ce que j'ai aimé, ce que j'ai moins aimé) ; « Ce que j'en retiens » dans un encadré en pointillés ; mention en petits caractères « Billet valable pour un échange autour d'un café. Non remboursable, mais toujours échangeable. »
+- **Bandeau** sombre en haut (reste visible au défilement) : « BILLET N° 05 · ALLER SIMPLE », « ÉTAPE 3/5 · EXPÉRIENCES PRO », bouton fermer.
+- **Corps** :
+  - trajet « DÉPART 2023 → ARRIVÉE 2025 » tiré de `periode` (si une seule année : départ = arrivée ; « aujourd'hui » s'affiche « AUJ. »), avec le `lieu` ;
+  - « DESTINATION » et le `titre` en grand ;
+  - une rangée de champs : CLASSE (« ✦ Initiative » pour un billet-initiative, sinon le premier thème), THÈMES (les autres), ARRÊT (« 05 / 09 ») ;
+  - l'`accroche` ;
+  - les `chiffres` en champs (« EN CHIFFRES ») ;
+  - les rubriques de `detail` en cases sur deux colonnes, dans cet ordre et avec ces titres : **Le contexte** (`contexte`) · **Ce que j'ai fait** (`action`) · **Ce qui a été structurant** (`structurant`) · **Ce qui m'a différencié** (`differenciant`) · **Ce que j'ai aimé** (`aime`) · **Ce que j'ai moins aimé** (`moins_aime`) ;
+  - **Ce que j'en retiens** (`retenu`) dans un encadré en pointillés ;
+  - les **cartes bonus** du billet (voir ci-dessous) ;
+  - le lien « Voir le projet en ligne » si `lien` est renseigné ;
+  - mention en petits caractères « Billet valable pour un échange autour d'un café. Non remboursable, mais toujours échangeable. »
 - **Talon** à droite, séparé par une perforation avec encoches : voiture, place, année, code-barres, tampon, boutons « Billet précédent » et « Billet suivant ».
-- Fermeture : bouton, clic en dehors, Échap. Le focus est piégé dans la fenêtre puis rendu au billet d'origine. La page derrière ne défile pas.
+- **Cartes bonus** : chaque carte apparaît fermée, avec son `titre`, sa `bulle` et la marque « ✦ À composter ». Le visiteur l'ouvre (clic, Entrée ou Espace : c'est un bouton avec `aria-expanded`) pour lire son `texte` (une liste de paragraphes). Elle passe alors à « Composté » (tampon plein avec l'année du billet) et le compteur avance. Une carte déjà compostée reste ouvrable et refermable.
+- **Billet-initiative** : il est composté dès l'ouverture du billet déplié.
+- **Champs vides** : une rubrique ou un champ à `null` ne s'affiche pas, et ne laisse ni titre orphelin ni espace vide (par exemple `differenciant` de Happy Soil, ou tout le `detail` du terminus).
+- **Fermeture** : bouton, clic en dehors, Échap. Le focus est piégé dans la fenêtre puis rendu au billet d'origine. La page derrière ne défile pas.
 
 ## 6. Contenu
 
-Le contenu ne doit **jamais** être écrit en dur dans les composants. Il vient de deux fichiers fournis par Clément :
+Le contenu ne doit **jamais** être écrit en dur dans les composants. Il vient de deux fichiers fournis par Clément, dont le format fait foi :
 
-- `content/billets.json` : les 17 billets (schéma ci-dessous) ;
-- `content/site.json` : accueil, étapes, fin, contact, et plus tard quiz, bibliothèque, « En dehors du bureau ».
+- `content/billets.json` : les étapes et les 9 billets ;
+- `content/site.json` : métadonnées, accueil, terminus, contact, pied de page, GoatCounter, et les sections V2.
+
+Les fichiers joints (photo, CV) sont dans `assets/` et référencés depuis `site.json > contact`.
+
+### `billets.json`
 
 ```json
 {
-  "id": "happy-soil",
-  "arret": 11,
-  "annee": "2024",
-  "periode": "2024",
-  "lieu": "En parallèle d’EY",
-  "etape": 4,
-  "titre": "Happy Soil, fondateur",
-  "court": "Happy Soil",
-  "themes": ["Initiative", "Entrepreneuriat", "Climat & ESG"],
-  "initiative": true,
-  "express": true,
-  "accroche": "…",
-  "bulle": "…",
-  "chiffres": [{ "v": "150+", "l": "ventes en 3 mois" }],
-  "lien": null,
-  "rubriques": { "contexte": "…", "fait": "…", "structurant": "…", "differenciant": "…", "aime": "…", "moins_aime": "…", "retenu": "…" }
+  "version": "2026-12-02",
+  "etapes": [{ "id": 5, "nom": "Cap sur Marseille", "nom_panneau": "Cap Marseille" }],
+  "nb_initiatives": 11,
+  "billets": [
+    {
+      "arret": 6,
+      "id": "happy-soil",
+      "titre": "Happy Soil, fondateur",
+      "libelle_court": "Happy Soil",
+      "annee": "2024",
+      "periode": "2024",
+      "lieu": "En parallèle d’EY",
+      "etape": 3,
+      "themes": ["Initiative", "Entrepreneuriat", "Climat & ESG"],
+      "trajet_express": true,
+      "initiative_billet": true,
+      "terminus": false,
+      "chiffres": [{ "valeur": "150+", "libelle": "ventes" }],
+      "lien": null,
+      "accroche": "…",
+      "bulle_initiative": "Lancer une startup sans quitter son poste.",
+      "detail": {
+        "contexte": "…", "action": "…", "structurant": "…", "differenciant": null,
+        "aime": "…", "moins_aime": "…", "retenu": "…"
+      },
+      "cartes_bonus": [{ "id": "…", "titre": "…", "bulle": "…", "texte": ["paragraphe 1", "paragraphe 2"] }]
+    }
+  ]
 }
 ```
 
-Une rubrique vide vaut `null` et ne s'affiche pas en production.
+- `etapes[].nom_panneau` (facultatif) : nom court pour les clapets, utilisé quand `nom` dépasse 15 caractères.
+- `nb_initiatives` est informatif : le site recalcule N (nombre de cartes bonus + nombre de billets `initiative_billet`). Si les deux diffèrent, le site affiche le nombre calculé et le build émet un avertissement.
+- Tout champ à `null` (accroche, rubrique, lien, bulle…) ne s'affiche pas.
+
+### `site.json`
+
+- `meta.titre_page`, `meta.description` : `<title>`, description, Open Graph.
+- `accueil` : `accroche`, `qui_quoi_ou`, `invitation`, `salutation_personnalisee` (avec `{entreprise}`), `salutation_defaut` (ou `null`).
+- `terminus` : `titre`, `texte`, `pourquoi_ce_site`.
+- `contact` : `email`, `linkedin`, `cv_pdf`, `photo` (chemins relatifs à la racine du dépôt, ou `null`), `formulaire` (adresse d'un service d'envoi comme Formspree ; si `null`, le formulaire ouvre la messagerie du visiteur avec le message prêt). Le CV publié est une **version sans numéro de téléphone** ; la version complète n'est remise qu'aux recruteurs.
+- `pied_de_page`, `goatcounter` (code du compteur ou `null`).
+- `v2` : `quiz`, `bibliotheque`, `en_dehors_du_bureau` (`null` tant que le contenu n'existe pas).
+
+Si un champ attendu manque, le site affiche un repli propre (élément masqué) et le build le signale par un avertissement.
 
 ## 7. Détails fonctionnels
 
-- **Salutation personnalisée** : `?pour=Enercoop` dans l'adresse affiche « Bonjour l'équipe Enercoop ». Sans paramètre, la salutation est masquée. Échapper la valeur (pas d'injection HTML).
-- **Trajet express** : ne garde que les billets marqués `express`.
+- **Salutation personnalisée** : `?pour=Enercoop` dans l'adresse affiche `salutation_personnalisee` avec `{entreprise}` remplacé (« Bonjour l'équipe Enercoop »). La valeur est nettoyée (lettres, chiffres, espaces, tirets, apostrophes, points et `&` seulement), limitée à 40 caractères et insérée comme texte (jamais comme HTML). Sans paramètre, on affiche `salutation_defaut`, ou rien si c'est `null`.
+- **Trajet express** : ne garde que les billets `trajet_express: true` (aujourd'hui 5, terminus compris).
 - **Filtres** : par thème, repliés par défaut.
+- **Progression** : les initiatives compostées sont mémorisées dans `localStorage` (lecture et écriture dans un `try/catch` : le site fonctionne sans). Quand tout est trouvé, un petit message de félicitations s'affiche une fois.
 - **Ciel** : le dégradé passe de l'aube (haut de page) au plein jour (fin du voyage), et un soleil flou monte doucement.
+- **GoatCounter** : le compteur de visites ne s'active que si `site.json > goatcounter` est renseigné.
 
 ## 8. Qualité
 
-- Accessibilité : contrastes AA, focus visible partout, tout est utilisable au clavier, rôles et libellés ARIA corrects, fenêtre modale conforme.
-- `prefers-reduced-motion` : pas de clapets animés (changement direct), pas d'amortissement (saut direct au billet), ciel et soleil figés.
-- Performance : moins de 2 s au premier affichage sur mobile, pas de calcul de mise en page à chaque pixel de défilement hors de la scène, `requestAnimationFrame` pour la scène, flou limité aux éléments visibles, images en WebP avec dimensions déclarées.
-- Responsive : 375 px, 768 px, 1280 px, 1440 px. Pas de défilement horizontal.
-- SEO de base : titre, description, balises Open Graph (aperçu du lien quand il est collé dans un mail ou sur LinkedIn), favicon.
+- **Accessibilité** : contrastes AA, focus visible partout, tout est utilisable au clavier, rôles et libellés ARIA corrects, fenêtre modale conforme. Les tampons sont décoratifs : l'état « composté » existe aussi en texte.
+- **`prefers-reduced-motion`** : pas de clapets animés (changement direct), pas d'amortissement (saut direct au billet), ciel et soleil figés, pas de rebond de tampon.
+- **Performance** : moins de 2 s au premier affichage sur mobile, pas de calcul de mise en page à chaque pixel de défilement hors de la scène, `requestAnimationFrame` pour la scène, flou limité aux éléments visibles, images en WebP avec dimensions déclarées.
+- **Responsive** : 375 px, 768 px, 1280 px, 1440 px. Pas de défilement horizontal.
+- **Partage et référencement** : `lang="fr"`, titre et description depuis `site.json > meta`, balises Open Graph et Twitter card avec une image d'aperçu statique 1200 × 630 générée au build à partir de l'accroche, favicon, `404.html` qui renvoie à l'accueil (dans l'esprit du design system : panneau « SUPPRIMÉ »), `robots.txt` et `sitemap.xml`.
+- **Critères d'acceptation** : Lighthouse mobile ≥ 90 en performance, accessibilité, bonnes pratiques et SEO ; zéro erreur dans la console ; navigation complète au clavier ; tests à 375 px et 1440 px ; URL publique qui répond, avec le bon aperçu quand le lien est collé dans LinkedIn ou un mail.
 
 ## 9. Technique
 
-- Site statique hébergé sur **GitHub Pages**, sans frais.
-- Recommandé : **Astro** (sortie statique) + TypeScript, sans framework d'interface ; la scène, le panneau à clapets et la fenêtre du billet en modules TypeScript autonomes. Une alternative en Vite + TypeScript simple est acceptable si elle est mieux justifiée.
-- Déploiement automatique par GitHub Actions à chaque push sur `main`.
-- Compteur de visites respectueux de la vie privée (GoatCounter), optionnel.
+- Site statique hébergé sur **GitHub Pages**, sans frais (dépôt public).
+- **Astro** (sortie statique) + TypeScript, sans framework d'interface. La scène, le panneau à clapets, le billet déplié et le compostage sont des modules TypeScript autonomes, chargés par la page.
+- Les variables CSS viennent de `design-system/tokens.json` ; les composants reprennent les classes de `design-system/components/bundle.css`.
+- Déploiement automatique par GitHub Actions (`actions/upload-pages-artifact` puis `actions/deploy-pages`) à chaque push sur `main`. Dans GitHub : Settings → Pages → Source : « GitHub Actions ».
+- Adresse cible : la racine de `https://<pseudo>.github.io`, ce qui suppose un dépôt nommé `<pseudo>.github.io`. Le chemin de base est déterminé automatiquement au build, pour que le site fonctionne aussi à `https://<pseudo>.github.io/portfolio/` tant que le dépôt n'est pas renommé.
 
 ## 10. Hors périmètre de la V1
 
-Quiz, bibliothèque, « En dehors du bureau », version anglaise, réglage du « ressort » du défilement. Prévoir la place dans la structure, sans les construire tant que le contenu n'existe pas.
+Quiz, bibliothèque, « En dehors du bureau », version anglaise, réglage du « ressort » du défilement. Prévoir la place dans la structure (§ 3.6), sans les construire tant que le contenu n'existe pas.

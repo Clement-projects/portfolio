@@ -1,0 +1,91 @@
+---
+import type { Billet } from '../lib/content';
+import { billets, etapes, etapeOf, etapeIndex, classe, route, RUBRIQUES, initiativeKeys, nomPanneau, pad2, site } from '../lib/content';
+import BonusCard from './BonusCard.astro';
+import Stamp from './Stamp.astro';
+import Icon from './Icon.astro';
+
+interface Props { billet: Billet }
+const { billet: b } = Astro.props;
+const e = etapeOf(b);
+const r = route(b);
+const c = classe(b);
+const boxes = RUBRIQUES.filter((x) => b.detail?.[x.key]);
+const keys = initiativeKeys(b);
+---
+<dialog class="tkd" id={`d-${b.id}`} aria-labelledby={`dt-${b.id}`} data-dialog={b.id}
+  data-compost-on-open={b.initiative_billet ? `billet:${b.id}` : undefined}>
+  <div class="tkd-band">
+    <span class="lbl tkd-band-l">BILLET N° {pad2(b.arret)} · ALLER SIMPLE</span>
+    <span class="lbl tkd-band-mid">ÉTAPE {etapeIndex(b) + 1}/{etapes.length} · {nomPanneau(e)}</span>
+    <button type="button" class="tkd-close" aria-label="Fermer le billet" data-close><Icon name="close" size={18} /></button>
+  </div>
+  <div class="tkd-grid">
+    <div class="tkd-main">
+      <div class="fare-route">
+        <div class="tkd-col"><span class="lbl">DÉPART</span><span class="fare-big">{r.dep}</span></div>
+        <svg aria-hidden="true" class="tkd-arrow" viewBox="0 0 64 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h56M50 5l8 7-8 7"></path><circle cx="2" cy="12" r="2" fill="currentColor"></circle></svg>
+        <div class="tkd-col tkd-right"><span class="lbl">ARRIVÉE</span><span class="fare-big">{r.arr}</span></div>
+        {(b.lieu || b.periode) && <span class="tkd-place">{[b.periode, b.lieu].filter(Boolean).join(' · ')}</span>}
+      </div>
+      <div class="tkd-dest">
+        <span class="lbl">DESTINATION</span>
+        <h2 id={`dt-${b.id}`} class="ttl tkd-title">{b.titre}</h2>
+      </div>
+      <div class="fare-fields">
+        <div class="fare-field"><span class="lbl">CLASSE</span><span class="fare-val">{c.classe}</span></div>
+        {c.autres.length > 0 && <div class="fare-field"><span class="lbl">THÈMES</span><span class="fare-val">{c.autres.join(' · ')}</span></div>}
+        <div class="fare-field"><span class="lbl">ARRÊT</span><span class="fare-val">{pad2(b.arret)} / {pad2(billets.length)}</span></div>
+      </div>
+      {b.initiative_billet && b.bulle_initiative && <p class="tkd-bulle"><span aria-hidden="true">✦ </span>{b.bulle_initiative}</p>}
+      {b.accroche && <p class="tkd-lead">{b.accroche}</p>}
+      {b.chiffres.length > 0 && (
+        <dl class="fare-fields">
+          {b.chiffres.map((x) => (
+            <div class="fare-field"><dt class="lbl">EN CHIFFRES</dt><dd class="fare-fig">{x.valeur}</dd><dd class="fare-fig-l">{x.libelle}</dd></div>
+          ))}
+        </dl>
+      )}
+      {boxes.length > 0 && (
+        <div class="fare-boxes">
+          {boxes.map((x) => (
+            <section class="fare-box"><h3 class="lbl">{x.titre}</h3><p class="prose">{b.detail[x.key]}</p></section>
+          ))}
+        </div>
+      )}
+      {b.detail?.retenu && (
+        <div class="fare-note">
+          <h3 class="lbl">Ce que j’en retiens</h3>
+          <p class="ttl tkd-retenu">{b.detail.retenu}</p>
+        </div>
+      )}
+      {b.cartes_bonus.length > 0 && (
+        <section class="tkd-bonus" aria-labelledby={`db-${b.id}`}>
+          <h3 class="lbl" id={`db-${b.id}`}>{b.cartes_bonus.length > 1 ? `✦ ${b.cartes_bonus.length} initiatives cachées dans ce billet` : '✦ Une initiative cachée dans ce billet'}</h3>
+          {b.cartes_bonus.map((x) => <BonusCard carte={x} year={b.annee} />)}
+        </section>
+      )}
+      {b.terminus && (
+        <div class="tkd-actions">
+          {site.contact.email && <a class="btn primary" href={`mailto:${site.contact.email}`}>Me contacter<Icon name="arrow" class="arw" /></a>}
+          <a class="btn" href="#terminus" data-close-to="terminus">Proposer un échange</a>
+        </div>
+      )}
+      {b.lien && <a class="btn tkd-link" href={b.lien} target="_blank" rel="noopener">Voir le projet en ligne<Icon name="arrow" class="arw" /></a>}
+      <p class="fare-fine">Billet valable pour un échange autour d’un café. Non remboursable, mais toujours échangeable.</p>
+    </div>
+    <aside class="tkd-stub" aria-label="Talon du billet">
+      <div class="tkd-stub-row">
+        <div class="tkd-col"><span class="lbl">VOITURE</span><span class="fare-big tkd-small">{b.etape}</span></div>
+        <div class="tkd-col"><span class="lbl">PLACE</span><span class="fare-big tkd-small">{pad2(b.arret)}</span></div>
+      </div>
+      <div class="tkd-col"><span class="lbl">ANNÉE</span><span class="fare-big">{b.annee}</span></div>
+      <div class="barcode tkd-bar" aria-hidden="true"></div>
+      {keys.length > 0 && <Stamp year={b.annee} keys={keys} class="tkd-stamp" />}
+      <div class="tkd-nav">
+        <button type="button" class="btn" data-dialog-step="-1" aria-label="Billet précédent"><Icon name="arrow" class="arw flip" /></button>
+        <button type="button" class="btn" data-dialog-step="1">Billet suivant<Icon name="arrow" class="arw" /></button>
+      </div>
+    </aside>
+  </div>
+</dialog>

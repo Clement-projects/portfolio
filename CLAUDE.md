@@ -7,9 +7,10 @@ Site-CV d'une page, hébergé sur GitHub Pages. Tout est décrit dans `SPEC.md` 
 - Je ne suis pas développeur web. Explique tes choix techniques en une ou deux phrases simples, sans jargon inutile.
 - Réponds en français.
 - Commence par un plan (mode plan) et attends ma validation avant d'écrire du code.
-- Avance par étapes livrables, dans cet ordre : 1) squelette du projet et déploiement GitHub Pages qui fonctionne, 2) page statique complète (sans animation), 3) scène « un geste, un billet », 4) panneau à clapets, 5) billet déplié, 6) finitions (ciel, compostage, mobile, accessibilité, performance).
+- Avance par étapes livrables, dans cet ordre : 1) version minimale en ligne (accueil, billets en liste, terminus, contact, partage), 2) scène « un geste, un billet », 3) panneau à clapets, 4) billet déplié, cartes bonus et compteur, 5) finitions et vérifications. La V1 est livrée (02/12/2026) : désormais, chaque évolution est une petite étape vérifiée.
 - À la fin de chaque étape : lance le site en local, vérifie-le toi-même (captures si possible), dis-moi quoi regarder et comment (`npm run dev` puis l'adresse), puis propose un commit.
 - Ne modifie jamais le contenu (textes) de `content/*.json` sans me le demander. S'il manque un champ, affiche un repli propre et signale-le.
+- Ne publie jamais mon numéro de téléphone : le CV de `assets/` est une version publique sans numéro.
 - Pas de dépendance lourde sans justification. Pas de framework d'interface (React, Vue) sauf si tu me prouves que c'est nécessaire.
 
 ## Règles de design non négociables
@@ -24,4 +25,4 @@ Site-CV d'une page, hébergé sur GitHub Pages. Tout est décrit dans `SPEC.md` 
 - `npm run build` passe sans erreur ni avertissement.
 - Pas de défilement horizontal à 375 px.
 - Navigation complète au clavier, focus visible.
-- Lighthouse : performance et accessibilité ≥ 90 sur mobile.
+- Lighthouse mobile ≥ 90 en performance, accessibilité, bonnes pratiques et SEO ; zéro erreur dans la console.
