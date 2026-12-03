@@ -2,7 +2,7 @@
 
 Un voyage en train, imprimé sur papier crème. Ce système décrit l'identité du portfolio de Clément Schuler (site-CV, supports de candidature). Il sert de source de vérité aux couleurs, typographies, espacements et composants, et dit comment composer ce qui n'existe pas encore.
 
-**Source :** le prototype validé `PortfolioV2` (30/11/2026), palette Terracotta, polices « Billet imprimé ». Le comportement (défilement « un geste, un billet », panneau à clapets animé) est décrit dans la spécification du site (`SPEC.md`), pas ici.
+**Source :** le prototype validé `PortfolioV2` (30/11/2026), palette Terracotta, polices « Billet imprimé ». Le comportement (défilement de la scène des billets, panneau à clapets animé) est décrit dans la spécification du site (`SPEC.md`), pas ici.
 
 ## L'idée en une phrase
 

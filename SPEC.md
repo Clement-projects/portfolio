@@ -61,26 +61,25 @@ Les valeurs exactes sont dans `design-system/tokens.json`. Rappel :
 5. **Terminus Marseille** : carte sombre avec `site.json > terminus` (titre « Et maintenant, on en parle ? », texte), la carte bonus du billet terminus, puis les boutons « Me contacter » (mailto), « LinkedIn » et « CV PDF ». Un bouton dont la valeur est `null` est masqué. Sous les boutons, un formulaire **« Proposer un échange »** (nom, entreprise, e-mail, téléphone facultatif, message facultatif) : le visiteur laisse ses coordonnées pour être rappelé. Le numéro de Clément n'est jamais publié. La note `pourquoi_ce_site` est affichée discrètement sous la carte, suivie du pied de page (`pied_de_page`).
 6. **Sections V2** (Pause ludique / quiz, Bibliothèque, En dehors du bureau) : non affichées tant que `site.json > v2.*` vaut `null`, mais la structure du code doit pouvoir les accueillir sans refonte.
 
-## 4. Le voyage : un geste, un billet
+## 4. Le voyage
 
 C'est le cœur du site et la partie la plus délicate. Reproduire fidèlement le comportement du prototype.
 
 - **Scène** : une section haute d'un écran (`100dvh`). À gauche, le **panneau de la frise** (≈ 230 px, verre, centré verticalement) : « DÉPARTS → MARSEILLE », l'année en 4 clapets, « ÉTAPE n/5 » et l'étape en **15 clapets**, la liste des 5 étapes (pastille terracotta sur l'étape en cours, pleines pour les étapes passées), le compteur d'initiatives compostées avec le mini cube. À droite, les **billets empilés**. Sur le bord droit : flèches ↑ ↓, réglette cliquable des arrêts (arrêts contenant une initiative teintés), compteur « 05/09 », lien « Aller au terminus → ».
 - **Nom de l'étape sur les clapets** : en capitales, 15 caractères au plus (la longueur de « ARTS ET MÉTIERS », qui fixe le nombre de clapets). Si `etape.nom` dépasse 15 caractères, on utilise `etape.nom_panneau` (aujourd'hui « Cap Marseille » pour « Cap sur Marseille »). Le nom court est complété par des clapets vides.
-- **Entrée et sortie** : la page défile normalement jusqu'à la scène. Quand la scène atteint le haut de l'écran, le défilement de la page se fige et les gestes pilotent les billets. Au-delà du dernier billet, la page reprend son défilement vers le terminus ; avant le premier, elle remonte vers l'accueil.
-- **Un geste = un billet** :
-  - molette ou trackpad : un geste est une suite d'événements `wheel` sans pause de plus de 180 ms ; dès que le cumul dépasse ~24 px, on passe d'un billet et on ignore le reste du geste (fin d'élan du trackpad). Un nouveau geste est reconnu soit après une pause de 180 ms, soit quand l'amplitude remonte nettement (plus de 1,8 fois la précédente et plus de 30 px) au moins 260 ms après le début du geste ;
-  - tactile : un glissé de plus de 45 px fait passer un billet ;
-  - clavier : ↓, Page suivante et Espace pour avancer, ↑ et Page précédente pour reculer, Début et Fin ;
-  - clic sur un billet empilé : y aller ; clic sur le billet en cours : l'ouvrir.
-- **Animation** : une position continue `q` suit la cible avec un amortissement (`q += (cible − q) × 0,14` par image). Toute la mise en page est calculée à partir de `q`, ce qui donne des transitions fluides et interruptibles.
+- **Défilement naturel** (choix du 03/12/2026, à la place de « un geste, un billet ») : la page défile toujours normalement, à la molette, au pavé tactile, au doigt, à la barre de défilement ou au clavier ; rien n'est bloqué. Pendant la traversée de la scène, celle-ci reste épinglée à l'écran (`position: sticky`) et la position de défilement fait avancer les billets, comme sur les pages produit des meilleurs sites vitrines.
+  - chaque billet occupe une « marche » de défilement d'environ 62 % de la hauteur d'écran (entre 340 et 640 px) ; la scène est donc haute d'un écran plus une marche par billet ;
+  - sur chaque marche, un **palier** (40 % de la marche) garde le billet grand ouvert et lisible, le reste sert à la transition vers le suivant (courbe douce) ;
+  - flèches ↑ ↓, réglette des arrêts, clic sur un billet empilé et tabulation vers un billet : la page défile en douceur jusqu'à ce billet ; clic sur le billet en cours : l'ouvrir ;
+  - « Aller au terminus → » et la flèche ↓ au dernier billet descendent vers le terminus ; la flèche ↑ au premier billet remonte vers l'accueil.
+- **Animation** : une position continue `q` suit la position voulue par le défilement avec un léger amortissement (`q += (cible − q) × 0,2` par image), ce qui lisse les molettes à crans. Toute la mise en page est calculée à partir de `q`. Avec `prefers-reduced-motion`, `q` suit le défilement sans amortissement et les clapets changent sans animation.
 - **Empilement** : le billet en cours fait au moins la hauteur du panneau (environ 440 px) et occupe le centre. Les billets passés s'empilent au-dessus, les suivants en dessous. On n'en voit qu'une tranche de 11 px décalée, un peu plus petite à chaque rang (échelle −4 %), et ils s'effacent au-delà de 5 rangs. Le contenu du billet en cours (étiquettes de thème, accroche, chiffres, « Ouvrir le billet », voiture et place) se déroule avec l'expansion ; les billets compacts n'affichent que l'arrêt, l'étape, le titre et l'année.
 - **Talon** : voiture = numéro de l'étape, place = numéro de l'arrêt sur deux chiffres (« Voiture 3 · place 05 »), année, code-barres.
 - **Tampon sur le billet** : tant qu'un billet contient au moins une initiative non compostée (carte bonus ou billet-initiative), il porte le tampon en pointillés « À COMPOSTER ✦ ». Quand toutes ses initiatives sont compostées, il porte le tampon plein « COMPOSTÉ ✦ année ». Un billet sans initiative n'a pas de tampon.
 - **Billet-initiative** (`initiative_billet: true`) : sa `bulle_initiative` s'affiche en aperçu sur le billet en cours, avec le repère « ✦ Initiative ».
 - **Billet terminus** (`terminus: true`) : dernier billet de la pile, dans une variante « TERMINUS · MARSEILLE ». Il n'a ni accroche ni rubriques : il montre ses chiffres et l'aperçu de sa carte bonus. Ouvert, il donne un billet déplié réduit (chiffres, carte bonus, boutons de contact).
 - **Panneau** : les clapets basculent vers l'année et l'étape du billet en cours (190 ms par clapet, cascade de 45 ms de gauche à droite, directement sur le bon caractère).
-- **Consigne** : au premier passage, une pastille « Un geste, un billet : molette, glisser ou flèches ↑ ↓ » s'affiche en bas et disparaît au premier geste.
+- **Consigne** : tant que le visiteur est sur le premier billet de la scène, une pastille « Faites défiler pour avancer d'un billet à l'autre » s'affiche en bas ; elle disparaît dès le deuxième billet.
 - **Mobile** (< 760 px) : le panneau devient une barre fine en haut de la scène (année en clapets, étape, progression). Les billets prennent toute la largeur ; le talon passe sous le corps, sur une ligne (au-dessus dans le billet déplié).
 - **Écran trop bas** (< 520 px de haut) ou **sans JavaScript** : les billets s'affichent en simple liste lisible.
 

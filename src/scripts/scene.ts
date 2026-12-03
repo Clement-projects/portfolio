@@ -1,8 +1,10 @@
 /**
- * La scène « un geste, un billet ».
- * La page défile normalement jusqu'à la scène ; quand elle atteint le haut de l'écran, le défilement se fige
- * et chaque geste (molette, glissé, flèche) fait passer exactement un billet. Une position continue q suit la
- * cible avec un amortissement, et toute la mise en page est calculée à partir de q.
+ * La scène du voyage.
+ * La page défile normalement (molette, pavé tactile, doigt, barre de défilement, clavier). Pendant la traversée
+ * de la scène, celle-ci reste épinglée à l'écran et la position de défilement fait avancer les billets :
+ * chaque billet occupe une « marche » de défilement, avec un palier où il reste grand ouvert, puis une
+ * transition vers le suivant. Une position continue q suit le défilement avec un léger amortissement,
+ * et toute la mise en page est calculée à partir de q.
  */
 import { $, $$, clamp, reducedMotion } from './util';
 import { FlapRow } from './flaps';
@@ -11,6 +13,9 @@ interface PanelEtape { id: number; nom: string; flap: string }
 type OpenFn = (id: string, opener: HTMLElement | null) => void;
 
 const pad2 = (n: number) => String(n).padStart(2, '0');
+/** Palier : sur chaque marche, le billet reste ouvert pendant HOLD (en part de la marche) avant de céder la place. */
+const HOLD = 0.4;
+const ease = (t: number) => t * t * (3 - 2 * t);
 
 export function initScene(openDialog: OpenFn) {
   const stage = $('#frise');
@@ -43,19 +48,38 @@ export function initScene(openDialog: OpenFn) {
 
   /* ---------- état ---------- */
   let V: number[] = info.map((_, i) => i); // billets visibles (trajet, filtre)
-  let target = 0;
-  let q = 0;
+  let q = 0; // position affichée (continue)
+  let goal = 0; // position voulue par le défilement
   let anim = 0;
-  let locked = false;
-  let touched = false;
   let sceneOn = false;
   let stageTop = 0;
-  let lastY = window.scrollY;
-  let suppressUntil = 0;
+  let STEP = 600; // hauteur de défilement d'un billet
   let activeShown = -1;
+  let touched = false; // le visiteur a déjà avancé d'un billet : l'indication disparaît
+  let current = 0; // billet devant
   let dialogOpen = false;
   let express = false;
   let theme = '';
+
+  /* ---------- géométrie : hauteur de la scène et correspondance défilement → billet ---------- */
+  function measure() {
+    const vh = window.innerHeight;
+    STEP = Math.round(clamp(vh * 0.62, 340, 640));
+    if (sceneOn) stage!.style.height = `${Math.round(vh + (Math.max(1, V.length) - 1 + HOLD / 2 + 0.25) * STEP)}px`;
+    else stage!.style.removeProperty('height');
+    stageTop = stage!.getBoundingClientRect().top + window.scrollY;
+  }
+
+  /** Position de défilement (px depuis le haut de la scène) → position de billet, avec paliers. */
+  function posFromScroll(y: number) {
+    const raw = clamp((y - stageTop) / STEP, 0, Math.max(0, V.length - 1));
+    const n = Math.floor(raw);
+    const f = raw - n;
+    const h = HOLD / 2;
+    const t = f <= h ? 0 : f >= 1 - h ? 1 : ease((f - h) / (1 - HOLD));
+    return Math.min(n + t, V.length - 1);
+  }
+  const scrollOf = (pos: number) => Math.round(stageTop + pos * STEP);
 
   /* ---------- mise en page à partir de q ---------- */
   function layout() {
@@ -97,12 +121,15 @@ export function initScene(openDialog: OpenFn) {
     });
     const active = clamp(Math.round(q), 0, V.length - 1);
     if (active !== activeShown) showActive(active);
-    updateSky();
+    if (!touched && q > 0.5) touched = true;
+    stage!.classList.toggle('show-hint', !touched && q < 0.05 && inStage());
   }
 
   /* ---------- panneau, réglette, annonces ---------- */
+  let liveT = 0;
   function showActive(pos: number) {
     activeShown = pos;
+    current = pos;
     const t = info[V[pos]];
     if (!t) return;
     const ei = Math.max(0, panel.findIndex((p) => p.id === t.etape));
@@ -117,193 +144,74 @@ export function initScene(openDialog: OpenFn) {
       s.classList.toggle('past', i < ei);
     });
     stage!.style.setProperty('--p', String(V.length ? (pos + 1) / V.length : 0));
-  }
-
-  function showTarget() {
-    const cur = V[target];
     ticks.forEach((b) => {
-      const on = Number(b.dataset.go) === cur;
-      if (on) b.setAttribute('aria-current', 'true');
+      if (Number(b.dataset.go) === V[pos]) b.setAttribute('aria-current', 'true');
       else b.removeAttribute('aria-current');
     });
-    if (posLabel) posLabel.textContent = `${pad2(target + 1)}/${pad2(V.length)}`;
-    const t = info[cur];
-    if (live && t && locked) live.textContent = `Billet ${target + 1} sur ${V.length} : ${t.title}, ${t.year}`;
+    if (posLabel) posLabel.textContent = `${pad2(pos + 1)}/${pad2(V.length)}`;
+    // annonce pour les lecteurs d'écran, une fois le billet posé
+    clearTimeout(liveT);
+    liveT = window.setTimeout(() => {
+      if (live && inStage()) live.textContent = `Billet ${pos + 1} sur ${V.length} : ${t.title}, ${t.year}`;
+    }, 500);
   }
 
-  /* ---------- déplacements ---------- */
-  function tickAnim() {
-    const dd = target - q;
-    if (Math.abs(dd) < 0.003) {
-      q = target;
+  const inStage = () => {
+    const y = window.scrollY;
+    return sceneOn && y >= stageTop - 2 && y <= stageTop + (V.length - 1) * STEP + 2;
+  };
+
+  /* ---------- animation : q rattrape la position du défilement ---------- */
+  function tick() {
+    const dd = goal - q;
+    if (Math.abs(dd) < 0.002) {
+      q = goal;
       anim = 0;
       layout();
       return;
     }
-    const v = dd * 0.14;
-    q += Math.abs(v) < 0.004 ? Math.sign(dd) * 0.004 : v;
+    q += dd * 0.2;
     layout();
-    anim = requestAnimationFrame(tickAnim);
+    anim = requestAnimationFrame(tick);
   }
 
-  function go(pos: number) {
-    target = clamp(Math.round(pos), 0, Math.max(0, V.length - 1));
-    if (!touched) {
-      touched = true;
-      stage!.classList.remove('show-hint');
-    }
-    showTarget();
-    if (reducedMotion() || !sceneOn) {
-      q = target;
-      layout();
-      return;
-    }
-    if (!anim) anim = requestAnimationFrame(tickAnim);
+  function follow() {
+    if (!sceneOn) return;
+    goal = posFromScroll(window.scrollY);
+    if (reducedMotion()) { q = goal; layout(); return; }
+    if (!anim) anim = requestAnimationFrame(tick);
   }
 
-  function stepBy(dir: number) {
-    const t = target + dir;
-    if (t < 0) return exitStage(-1);
-    if (t > V.length - 1) return exitStage(1);
-    go(t);
-  }
-
-  /* ---------- entrée et sortie de la scène ---------- */
-  const measure = () => { stageTop = stage!.getBoundingClientRect().top + window.scrollY; };
-
-  function lock(atEnd: boolean) {
-    locked = true;
-    document.documentElement.classList.add('scene-locked');
-    window.scrollTo({ top: stageTop, behavior: 'instant' });
-    lastY = stageTop;
-    gStart = Date.now();
-    fired = true;
-    lastWheel = Date.now();
-    const t = atEnd ? V.length - 1 : 0;
-    target = t;
-    q = t;
-    layout();
-    showTarget();
-    if (!touched) stage!.classList.add('show-hint');
-    setTimeout(() => {
-      if (!stage!.contains(document.activeElement)) stage!.focus({ preventScroll: true });
-    }, 30);
-  }
-
-  function unlock() {
-    locked = false;
-    document.documentElement.classList.remove('scene-locked');
-    stage!.classList.remove('show-hint');
-  }
-
-  function exitStage(dir: number) {
-    unlock();
-    suppressUntil = Date.now() + 700;
-    const vh = window.innerHeight;
-    const top = dir > 0 ? stageTop + Math.round(vh * 0.6) : Math.max(0, stageTop - Math.round(vh * 0.45));
-    setTimeout(() => window.scrollTo({ top, behavior: reducedMotion() ? 'instant' : 'smooth' }), 20);
-  }
-
-  /** « Monter à bord », « Le voyage » : aller à la scène et la verrouiller. */
-  function enterStage() {
+  /** Amène le billet pos devant, en faisant défiler la page jusqu'à lui. */
+  function go(pos: number, smooth = true) {
+    pos = clamp(Math.round(pos), 0, Math.max(0, V.length - 1));
     if (!sceneOn) {
-      stage!.scrollIntoView({ behavior: reducedMotion() ? 'instant' : 'smooth' });
+      info[V[pos]]?.li.scrollIntoView({ behavior: smooth && !reducedMotion() ? 'smooth' : 'instant', block: 'center' });
       return;
     }
     measure();
-    if (Math.abs(window.scrollY - stageTop) < 4) {
-      lock(false);
-      return;
+    const top = scrollOf(pos);
+    if (smooth && !reducedMotion() && !dialogOpen) window.scrollTo({ top, behavior: 'smooth' });
+    else {
+      window.scrollTo({ top, behavior: 'instant' });
+      goal = q = pos;
+      layout();
     }
-    // défilement doux jusqu'à la scène, puis verrouillage au premier billet
-    suppressUntil = Date.now() + 2500;
-    window.scrollTo({ top: stageTop, behavior: reducedMotion() ? 'instant' : 'smooth' });
-    let lastPos = -1, still = 0;
-    const wait = () => {
-      const y = window.scrollY;
-      still = Math.abs(y - lastPos) < 0.5 ? still + 1 : 0;
-      lastPos = y;
-      if (Math.abs(y - stageTop) < 4 || still > 8) { suppressUntil = 0; lock(false); }
-      else if (Date.now() < suppressUntil) requestAnimationFrame(wait);
-      else suppressUntil = 0;
-    };
-    requestAnimationFrame(wait);
-  }
-
-  function onScroll() {
-    const y = window.scrollY;
-    const prev = lastY;
-    lastY = y;
-    if (!sceneOn || dialogOpen) return scheduleSky();
-    if (locked) {
-      if (Math.abs(y - stageTop) > 4) unlock(); // tabulation vers la suite, ascenseur…
-      return scheduleSky();
-    }
-    if (Date.now() < suppressUntil) return scheduleSky();
-    const down = y > prev && prev < stageTop - 2 && y >= stageTop - 2;
-    const up = y < prev && prev > stageTop + 2 && y <= stageTop + 2;
-    if (down || up) lock(up);
-    scheduleSky();
-  }
-
-  /* ---------- gestes ---------- */
-  let gStart = 0, fired = false, lastWheel = 0, lastAbs = 0, gAcc = 0;
-  function onWheel(e: WheelEvent) {
-    if (!locked || dialogOpen) return;
-    e.preventDefault();
-    const now = Date.now();
-    const dlt = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? window.innerHeight : 1);
-    const adl = Math.abs(dlt);
-    const gap = now - lastWheel;
-    lastWheel = now;
-    const isNew = gap > 180 || (adl > 30 && adl > lastAbs * 1.8 && now - gStart > 260);
-    lastAbs = adl;
-    if (isNew) { gStart = now; fired = false; gAcc = 0; }
-    if (fired) return;
-    gAcc += dlt;
-    if (Math.abs(gAcc) >= 24) {
-      fired = true;
-      stepBy(gAcc > 0 ? 1 : -1);
-    }
-  }
-
-  let ty = 0, tFired = false;
-  function onTouchStart(e: TouchEvent) { ty = e.touches[0].clientY; tFired = false; }
-  function onTouchMove(e: TouchEvent) {
-    if (!locked || dialogOpen) return;
-    if (e.cancelable) e.preventDefault();
-    if (tFired) return;
-    const dy = ty - e.touches[0].clientY;
-    if (Math.abs(dy) > 45) {
-      tFired = true;
-      stepBy(dy > 0 ? 1 : -1);
-    }
-  }
-
-  function onKey(e: KeyboardEvent) {
-    if (!locked || dialogOpen || e.altKey || e.ctrlKey || e.metaKey) return;
-    const el = document.activeElement as HTMLElement | null;
-    const interactive = !!el && el !== stage && /^(BUTTON|A|INPUT|TEXTAREA|SELECT|SUMMARY)$/.test(el.tagName);
-    const k = e.key;
-    if (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !interactive && !e.shiftKey)) { e.preventDefault(); stepBy(1); }
-    else if (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && !interactive && e.shiftKey)) { e.preventDefault(); stepBy(-1); }
-    else if (k === 'Home') { e.preventDefault(); go(0); }
-    else if (k === 'End') { e.preventDefault(); go(V.length - 1); }
   }
 
   /* ---------- trajet complet / express, filtre par thème ---------- */
   function applyFilter() {
-    const curIdx = V[target];
+    const curIdx = V[current];
     V = info.map((t, i) => ({ t, i })).filter(({ t }) => (!express || t.express) && (!theme || t.themes.includes(theme))).map(({ i }) => i);
     if (!V.length) V = info.map((_, i) => i);
     info.forEach((t, i) => { t.li.hidden = !V.includes(i); });
     ticks.forEach((b) => { b.hidden = !V.includes(Number(b.dataset.go)); });
     const keep = V.indexOf(curIdx);
-    target = keep >= 0 ? keep : 0;
-    q = target;
     activeShown = -1;
-    layout();
-    showTarget();
+    measure();
+    // on reste sur le même billet s'il fait partie du nouveau trajet, et on ne bouge la page que si l'on est dans la scène
+    if (inStage() || window.scrollY > stageTop) go(keep >= 0 ? keep : 0, false);
+    else { goal = q = 0; layout(); }
   }
 
   const seg = $('[data-seg]');
@@ -324,6 +232,7 @@ export function initScene(openDialog: OpenFn) {
     const open = filtToggle.getAttribute('aria-expanded') !== 'true';
     filtToggle.setAttribute('aria-expanded', String(open));
     if (filters) filters.hidden = !open;
+    measure();
   });
   const setTheme = (t: string) => {
     theme = t;
@@ -341,7 +250,7 @@ export function initScene(openDialog: OpenFn) {
     if (!li) return;
     const pos = V.indexOf(Number(li.dataset.i));
     const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-open]');
-    if (sceneOn && pos !== target) {
+    if (sceneOn && pos !== current) {
       e.preventDefault();
       go(pos);
       return;
@@ -354,35 +263,31 @@ export function initScene(openDialog: OpenFn) {
     const li = (e.target as HTMLElement).closest<HTMLElement>('.tk-wrap');
     if (!li) return;
     const pos = V.indexOf(Number(li.dataset.i));
-    if (pos >= 0 && pos !== target) go(pos);
+    if (pos >= 0 && pos !== current) go(pos);
   });
   ticks.forEach((b) => b.addEventListener('click', () => go(V.indexOf(Number(b.dataset.go)))));
-  $$('[data-step]', stage).forEach((b) => b.addEventListener('click', () => stepBy(Number(b.dataset.step))));
-  $('[data-skip-end]', stage)?.addEventListener('click', (e) => {
-    if (!sceneOn) return;
-    e.preventDefault();
-    if (target < V.length - 1) go(V.length - 1);
-    else exitStage(1);
-  });
+  $$('[data-step]', stage).forEach((b) => b.addEventListener('click', () => {
+    const dir = Number(b.dataset.step);
+    const next = current + dir;
+    if (next < 0) window.scrollTo({ top: Math.max(0, stageTop - Math.round(window.innerHeight * 0.6)), behavior: reducedMotion() ? 'instant' : 'smooth' });
+    else if (next > V.length - 1) $('#terminus')?.scrollIntoView({ behavior: reducedMotion() ? 'instant' : 'smooth' });
+    else go(next);
+  }));
   $$<HTMLAnchorElement>('a[href="#frise"]').forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
-    enterStage();
+    go(0);
+    stage!.focus({ preventScroll: true });
   }));
 
   /* ---------- ciel ---------- */
   let skyQueued = false;
   function updateSky() {
     if (reducedMotion()) { document.documentElement.style.setProperty('--sky', '1'); return; }
-    const y = window.scrollY;
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    let p: number;
-    if (!sceneOn) p = y / max;
-    else if (y < stageTop - 2) p = 0.35 * clamp(y / Math.max(1, stageTop), 0, 1);
-    else if (y <= stageTop + 2) p = 0.35 + 0.5 * (V.length > 1 ? q / (V.length - 1) : 1);
-    else p = 0.85 + 0.15 * clamp((y - stageTop) / Math.max(1, max - stageTop), 0, 1);
-    document.documentElement.style.setProperty('--sky', p.toFixed(3));
+    document.documentElement.style.setProperty('--sky', clamp(window.scrollY / max, 0, 1).toFixed(3));
   }
-  function scheduleSky() {
+  function onScroll() {
+    if (!dialogOpen) follow();
     if (skyQueued) return;
     skyQueued = true;
     requestAnimationFrame(() => { skyQueued = false; updateSky(); });
@@ -395,38 +300,41 @@ export function initScene(openDialog: OpenFn) {
       sceneOn = want;
       stage!.classList.toggle('scene-on', want);
       if (!want) {
-        unlock();
         info.forEach(({ li }) => { li.removeAttribute('style'); li.classList.remove('vis', 'front'); li.querySelector('.ticket')!.classList.remove('stacked'); });
       }
     }
     measure();
     activeShown = -1;
+    goal = q = sceneOn ? posFromScroll(window.scrollY) : 0;
     layout();
-    if (locked) window.scrollTo({ top: stageTop, behavior: 'instant' });
   }
 
-  let resizeT = 0;
-  window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = window.setTimeout(setMode, 120); });
+  // la largeur seule déclenche un recalcul : sur mobile, la barre d'adresse qui se replie change la hauteur à chaque geste
+  let resizeT = 0, lastW = window.innerWidth, lastH = window.innerHeight;
+  window.addEventListener('resize', () => {
+    const w = window.innerWidth, h = window.innerHeight;
+    if (w === lastW && Math.abs(h - lastH) < 120) return;
+    lastW = w; lastH = h;
+    clearTimeout(resizeT);
+    resizeT = window.setTimeout(setMode, 120);
+  });
   window.addEventListener('scroll', onScroll, { passive: true });
-  stage.addEventListener('wheel', onWheel, { passive: false });
-  stage.addEventListener('touchstart', onTouchStart, { passive: true });
-  stage.addEventListener('touchmove', onTouchMove, { passive: false });
-  document.addEventListener('keydown', onKey);
-  window.addEventListener('load', () => { measure(); updateSky(); });
-  if (document.fonts) document.fonts.ready.then(() => { measure(); layout(); });
+  window.addEventListener('load', () => { measure(); follow(); updateSky(); });
+  if (document.fonts) document.fonts.ready.then(() => { measure(); follow(); });
 
   setMode();
-  showTarget();
   updateSky();
-  if (location.hash === '#frise') requestAnimationFrame(() => { measure(); window.scrollTo({ top: stageTop, behavior: 'instant' }); lock(false); });
+  if (location.hash === '#frise') requestAnimationFrame(() => go(0, false));
 
   return {
     visibleIds: () => V.map((i) => info[i].id),
     goToId(id: string) {
       const pos = V.indexOf(info.findIndex((t) => t.id === id));
-      if (pos >= 0) go(pos);
+      if (pos >= 0) go(pos, false);
     },
-    setDialogOpen(open: boolean) { dialogOpen = open; },
-    unlockForJump() { if (locked) { unlock(); suppressUntil = Date.now() + 1500; } },
+    setDialogOpen(open: boolean) {
+      dialogOpen = open;
+      if (!open) follow();
+    },
   };
 }

@@ -7,7 +7,7 @@ Site-CV d'une page, hébergé sur GitHub Pages. Tout est décrit dans `SPEC.md` 
 - Je ne suis pas développeur web. Explique tes choix techniques en une ou deux phrases simples, sans jargon inutile.
 - Réponds en français.
 - Commence par un plan (mode plan) et attends ma validation avant d'écrire du code.
-- Avance par étapes livrables, dans cet ordre : 1) version minimale en ligne (accueil, billets en liste, terminus, contact, partage), 2) scène « un geste, un billet », 3) panneau à clapets, 4) billet déplié, cartes bonus et compteur, 5) finitions et vérifications. La V1 est livrée (02/12/2026) : désormais, chaque évolution est une petite étape vérifiée.
+- Avance par étapes livrables, dans cet ordre : 1) version minimale en ligne (accueil, billets en liste, terminus, contact, partage), 2) scène des billets, 3) panneau à clapets, 4) billet déplié, cartes bonus et compteur, 5) finitions et vérifications. La V1 est livrée (02/12/2026) : désormais, chaque évolution est une petite étape vérifiée.
 - À la fin de chaque étape : lance le site en local, vérifie-le toi-même (captures si possible), dis-moi quoi regarder et comment (`npm run dev` puis l'adresse), puis propose un commit.
 - Ne modifie jamais le contenu (textes) de `content/*.json` sans me le demander. S'il manque un champ, affiche un repli propre et signale-le.
 - Ne publie jamais mon numéro de téléphone : le CV de `assets/` est une version publique sans numéro.
@@ -16,7 +16,7 @@ Site-CV d'une page, hébergé sur GitHub Pages. Tout est décrit dans `SPEC.md` 
 ## Règles de design non négociables
 - Terracotta `#A84B2A` uniquement pour l'essentiel (actions, tampons, gare en cours, « VOUS ÊTES ICI », initiatives).
 - Polices : IBM Plex Sans Condensed, IBM Plex Sans, IBM Plex Mono, JetBrains Mono pour les clapets.
-- Un geste = un billet. Jamais de défilement libre dans la scène, jamais de saut de plusieurs billets en un geste.
+- Défilement naturel : la page défile toujours normalement (jamais de défilement bloqué ni détourné) ; dans la scène, épinglée, c'est la position de défilement qui fait avancer les billets, avec un palier lisible par billet (décision du 03/12/2026, remplace « un geste = un billet »).
 - Les filtres restent discrets (repliés par défaut).
 - Panneau à clapets en version claire.
 - `prefers-reduced-motion` respecté partout.

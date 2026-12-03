@@ -2,7 +2,6 @@
    les valeurs de design-system/tokens.json (variables CSS injectées dans <head>). */
 
 *,*::before,*::after{box-sizing:border-box}
-html.scene-locked{overflow:hidden}
 html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--sky-low)}
 body{margin:0;min-height:100vh;overflow-x:clip}
 img{max-width:100%;display:block}
@@ -97,9 +96,8 @@ main:focus,.stage:focus,.terminus-sec:focus{outline:none}
 .stamp-slot:not(.fresh) .done{animation:none}
 .tk-stub .stamp{top:56px;bottom:auto;right:14px}
 
-/* ---------- Scène « un geste, un billet » ---------- */
-.stage.scene-on{height:100vh;height:100dvh;overflow:hidden}
-.scene-on .stage-in{position:relative;max-width:1180px;height:100%;margin:0 auto}
+/* ---------- Scène du voyage : épinglée pendant qu'on la traverse ---------- */
+.scene-on .stage-in{position:sticky;top:0;max-width:1180px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden}
 .scene-on .rail{position:absolute;z-index:300;left:40px;top:50%;transform:translateY(-50%);width:230px;padding:16px;display:flex;flex-direction:column;gap:9px;border-radius:var(--radius-xl);background:rgba(255,255,255,0.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--glass-edge)}
 .scene-on .tickets{position:absolute;left:300px;right:84px;top:0;bottom:0;max-width:880px;padding:0;margin:0;display:block}
 .scene-on .tk-wrap{position:absolute;left:0;right:0;top:0;height:82px;cursor:pointer;transform-origin:50% 0;opacity:0;visibility:hidden;will-change:transform,opacity}

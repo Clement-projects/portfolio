@@ -7,7 +7,7 @@ const email = site.contact.email;
 ---
 {(endpoint || email) && (
   <form class="contact-form" data-contact data-email={email} data-nom={nom.split(' ')[0]} data-endpoint={endpoint ?? ''}
-    action={endpoint ?? `mailto:${email}`} method="post" enctype={endpoint ? undefined : 'text/plain'}>
+    action={endpoint ?? undefined} method={endpoint ? 'post' : undefined}>
     <div class="cf-head">
       <h3 class="ttl cf-title">Proposer un échange</h3>
       <p class="cf-intro">Laissez-moi vos coordonnées, je vous rappelle pour en parler de vive voix.</p>
