@@ -4,46 +4,58 @@ import { etapeOf, initiativeKeys, pad2 } from '../lib/content';
 import Icon from './Icon.astro';
 import Stamp from './Stamp.astro';
 
+/** Billet de la pile. Ordre de lecture : où l'on est (arrêt, étape) → le rôle (titre) → où et quand
+ *  (lieu) → l'accroche → les chiffres clés → l'action (ouvrir), avec le repère des initiatives cachées. */
 interface Props { billet: Billet; index: number }
 const { billet: b, index } = Astro.props;
 const etape = etapeOf(b);
 const keys = initiativeKeys(b);
 const bonusPreview = b.terminus ? b.cartes_bonus[0] : undefined;
+const nCartes = b.cartes_bonus.length;
+const teaser = b.initiative_billet
+  ? { todo: 'Initiative à découvrir', done: 'Initiative compostée' }
+  : nCartes > 0
+    ? {
+        todo: nCartes > 1 ? `${nCartes} initiatives cachées` : 'Une initiative cachée',
+        done: nCartes > 1 ? `${nCartes} initiatives compostées` : 'Initiative compostée',
+      }
+    : null;
 ---
 <li
   class:list={['tk-wrap', { 'is-terminus': b.terminus, 'has-init': keys.length > 0 }]}
   data-i={index}
   data-id={b.id}
   data-etape={b.etape}
-  data-express={b.trajet_express ? '1' : '0'}
   data-themes={JSON.stringify(b.themes)}
 >
   <article class="ticket" aria-labelledby={`t-${b.id}`}>
     <div class="tk-main">
-      {b.themes.length > 0 && (
-        <div class="tk-chips">
-          {b.themes.map((t) => (
-            <span class:list={['chip', { init: t === 'Initiative' }]}>{t === 'Initiative' ? `✦ ${t}` : t}</span>
-          ))}
-        </div>
-      )}
       <div class="eyebrow tk-meta">
-        {b.terminus ? `Arrêt ${pad2(b.arret)} · terminus` : `Arrêt ${pad2(b.arret)} · étape ${b.etape} · ${etape.nom}`}
+        {b.terminus ? `Arrêt ${pad2(b.arret)} · terminus` : `Arrêt ${pad2(b.arret)} · ${etape.nom}`}
       </div>
-      <h3 class="tk-title ttl" id={`t-${b.id}`}>{b.titre}</h3>
+      <div class="tk-head">
+        <h3 class="tk-title ttl" id={`t-${b.id}`}>{b.titre}</h3>
+        {b.lieu && <p class="tk-where">{b.lieu}</p>}
+      </div>
       <div class="tk-more">
-        {b.initiative_billet && b.bulle_initiative && <p class="tk-bulle"><span aria-hidden="true">✦ </span>{b.bulle_initiative}</p>}
+        {b.initiative_billet && b.bulle_initiative && <p class="tk-bulle">{b.bulle_initiative}</p>}
         {b.accroche && <p class="tk-lead">{b.accroche}</p>}
         {bonusPreview?.bulle && <p class="tk-lead">{bonusPreview.bulle}</p>}
+        {b.chiffres.length > 0 && (
+          <dl class="tk-figs">
+            {b.chiffres.slice(0, 3).map((c) => (
+              <div><dt class="fig-v">{c.valeur}</dt><dd class="fig-l">{c.libelle}</dd></div>
+            ))}
+          </dl>
+        )}
         <div class="tk-foot">
-          {b.chiffres.length > 0 && (
-            <dl class="tk-figs">
-              {b.chiffres.slice(0, 3).map((c) => (
-                <div><dt class="fig-v">{c.valeur}</dt><dd class="fig-l">{c.libelle}</dd></div>
-              ))}
-            </dl>
+          {teaser && (
+            <span class="tk-teaser" data-stamp={keys.join(' ')}>
+              <span class="tk-teaser-star" aria-hidden="true">✦</span>
+              <span class="when-todo">{teaser.todo}</span><span class="when-done">{teaser.done}</span>
+            </span>
           )}
-          <button type="button" class="btn ghost open-btn" aria-haspopup="dialog" data-open={b.id}>
+          <button type="button" class="btn open-btn" aria-haspopup="dialog" data-open={b.id}>
             {b.terminus ? 'Voir le terminus' : 'Ouvrir le billet'}<span class="sr-only"> : {b.titre}</span><Icon name="arrow" class="arw" />
           </button>
         </div>

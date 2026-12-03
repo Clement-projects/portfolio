@@ -42,12 +42,11 @@ export function initScene(openDialog: OpenFn) {
     year: $('.tk-year', li)?.textContent ?? '',
     title: $('.tk-title', li)?.textContent ?? '',
     etape: Number(li.dataset.etape),
-    express: li.dataset.express === '1',
     themes: JSON.parse(li.dataset.themes ?? '[]') as string[],
   }));
 
   /* ---------- état ---------- */
-  let V: number[] = info.map((_, i) => i); // billets visibles (trajet, filtre)
+  let V: number[] = info.map((_, i) => i); // billets visibles (filtre par thème)
   let q = 0; // position affichée (continue)
   let goal = 0; // position voulue par le défilement
   let anim = 0;
@@ -58,7 +57,6 @@ export function initScene(openDialog: OpenFn) {
   let touched = false; // le visiteur a déjà avancé d'un billet : l'indication disparaît
   let current = 0; // billet devant
   let dialogOpen = false;
-  let express = false;
   let theme = '';
 
   /* ---------- géométrie : hauteur de la scène et correspondance défilement → billet ---------- */
@@ -199,10 +197,10 @@ export function initScene(openDialog: OpenFn) {
     }
   }
 
-  /* ---------- trajet complet / express, filtre par thème ---------- */
+  /* ---------- filtre par thème ---------- */
   function applyFilter() {
     const curIdx = V[current];
-    V = info.map((t, i) => ({ t, i })).filter(({ t }) => (!express || t.express) && (!theme || t.themes.includes(theme))).map(({ i }) => i);
+    V = info.map((t, i) => ({ t, i })).filter(({ t }) => !theme || t.themes.includes(theme)).map(({ i }) => i);
     if (!V.length) V = info.map((_, i) => i);
     info.forEach((t, i) => { t.li.hidden = !V.includes(i); });
     ticks.forEach((b) => { b.hidden = !V.includes(Number(b.dataset.go)); });
@@ -213,16 +211,6 @@ export function initScene(openDialog: OpenFn) {
     if (inStage() || window.scrollY > stageTop) go(keep >= 0 ? keep : 0, false);
     else { goal = q = 0; layout(); }
   }
-
-  const seg = $('[data-seg]');
-  const segPill = seg ? $('.pill', seg) : null;
-  $$<HTMLButtonElement>('[data-trajet]').forEach((b) => b.addEventListener('click', () => {
-    express = b.dataset.trajet === 'express';
-    $$('[data-trajet]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    if (seg) seg.dataset.mode = express ? 'express' : 'complet';
-    if (segPill) { segPill.classList.remove('stretch'); void segPill.offsetWidth; segPill.classList.add('stretch'); }
-    applyFilter();
-  }));
 
   const filtToggle = $('[data-filt-toggle]');
   const filters = $('#filtres');

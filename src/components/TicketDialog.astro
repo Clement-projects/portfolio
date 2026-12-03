@@ -1,6 +1,6 @@
 ---
 import type { Billet } from '../lib/content';
-import { billets, etapes, etapeOf, etapeIndex, classe, route, RUBRIQUES, initiativeKeys, nomPanneau, pad2, site } from '../lib/content';
+import { etapes, etapeOf, etapeIndex, classe, route, RUBRIQUES, initiativeKeys, nomPanneau, pad2, site } from '../lib/content';
 import BonusCard from './BonusCard.astro';
 import Stamp from './Stamp.astro';
 import Icon from './Icon.astro';
@@ -10,7 +10,11 @@ const { billet: b } = Astro.props;
 const e = etapeOf(b);
 const r = route(b);
 const c = classe(b);
-const boxes = RUBRIQUES.filter((x) => b.detail?.[x.key]);
+const has = (k: string) => RUBRIQUES.filter((x) => x.key === k && b.detail?.[x.key]);
+// trois groupes : la mission (lue en premier), ce qui a marqué, le ressenti
+const mission = [...has('contexte'), ...has('action')];
+const marque = [...has('structurant'), ...has('differenciant')];
+const ressenti = [...has('aime'), ...has('moins_aime')];
 const keys = initiativeKeys(b);
 ---
 <dialog class="tkd" id={`d-${b.id}`} aria-labelledby={`dt-${b.id}`} data-dialog={b.id}
@@ -22,46 +26,70 @@ const keys = initiativeKeys(b);
   </div>
   <div class="tkd-grid">
     <div class="tkd-main">
-      <div class="fare-route">
-        <div class="tkd-col"><span class="lbl">DÉPART</span><span class="fare-big">{r.dep}</span></div>
-        <svg aria-hidden="true" class="tkd-arrow" viewBox="0 0 64 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h56M50 5l8 7-8 7"></path><circle cx="2" cy="12" r="2" fill="currentColor"></circle></svg>
-        <div class="tkd-col tkd-right"><span class="lbl">ARRIVÉE</span><span class="fare-big">{r.arr}</span></div>
-        {(b.lieu || b.periode) && <span class="tkd-place">{[b.periode, b.lieu].filter(Boolean).join(' · ')}</span>}
-      </div>
-      <div class="tkd-dest">
-        <span class="lbl">DESTINATION</span>
+      <header class="tkd-head">
         <h2 id={`dt-${b.id}`} class="ttl tkd-title">{b.titre}</h2>
-      </div>
-      <div class="fare-fields">
-        <div class="fare-field"><span class="lbl">CLASSE</span><span class="fare-val">{c.classe}</span></div>
-        {c.autres.length > 0 && <div class="fare-field"><span class="lbl">THÈMES</span><span class="fare-val">{c.autres.join(' · ')}</span></div>}
-        <div class="fare-field"><span class="lbl">ARRÊT</span><span class="fare-val">{pad2(b.arret)} / {pad2(billets.length)}</span></div>
-      </div>
+        {(b.lieu || b.periode) && <p class="tkd-where">{[b.lieu, b.periode].filter(Boolean).join(' · ')}</p>}
+      </header>
+      <dl class="fare-fields tkd-fields">
+        <div class="fare-field"><dt class="lbl">TRAJET</dt><dd class="fare-val tkd-route">{r.dep}<span aria-hidden="true"> → </span><span class="sr-only"> à </span>{r.arr}</dd></div>
+        <div class="fare-field"><dt class="lbl">CLASSE</dt><dd class="fare-val">{c.classe}</dd></div>
+        {c.autres.length > 0 && <div class="fare-field"><dt class="lbl">THÈMES</dt><dd class="fare-val">{c.autres.join(' · ')}</dd></div>}
+      </dl>
+      {b.cartes_bonus.length > 0 && (
+        <a class="tkd-jump" href={`#db-${b.id}`} data-jump={`db-${b.id}`}>
+          <span class="tkd-jump-star" aria-hidden="true">✦</span>
+          {b.cartes_bonus.length > 1 ? `${b.cartes_bonus.length} initiatives cachées dans ce billet` : 'Une initiative cachée dans ce billet'}
+          <Icon name="down" size={15} />
+        </a>
+      )}
       {b.initiative_billet && b.bulle_initiative && <p class="tkd-bulle"><span aria-hidden="true">✦ </span>{b.bulle_initiative}</p>}
       {b.accroche && <p class="tkd-lead">{b.accroche}</p>}
       {b.chiffres.length > 0 && (
-        <dl class="fare-fields">
-          {b.chiffres.map((x) => (
-            <div class="fare-field"><dt class="lbl">EN CHIFFRES</dt><dd class="fare-fig">{x.valeur}</dd><dd class="fare-fig-l">{x.libelle}</dd></div>
-          ))}
-        </dl>
+        <section class="tkd-sec" aria-label="En chiffres">
+          <h3 class="lbl tkd-sec-t">En chiffres</h3>
+          <dl class="tkd-figs">
+            {b.chiffres.map((x) => (
+              <div><dt class="tkd-fig">{x.valeur}</dt><dd class="tkd-fig-l">{x.libelle}</dd></div>
+            ))}
+          </dl>
+        </section>
       )}
-      {boxes.length > 0 && (
-        <div class="fare-boxes">
-          {boxes.map((x) => (
+      {mission.length > 0 && (
+        <div class="tkd-story">
+          {mission.map((x) => (
+            <section class="tkd-row"><h3 class="lbl tkd-row-t">{x.titre}</h3><p class="prose">{b.detail[x.key]}</p></section>
+          ))}
+        </div>
+      )}
+      {marque.length > 0 && (
+        <div class="tkd-pair">
+          {marque.map((x) => (
             <section class="fare-box"><h3 class="lbl">{x.titre}</h3><p class="prose">{b.detail[x.key]}</p></section>
           ))}
         </div>
       )}
-      {b.detail?.retenu && (
-        <div class="fare-note">
-          <h3 class="lbl">Ce que j’en retiens</h3>
-          <p class="ttl tkd-retenu">{b.detail.retenu}</p>
+      {ressenti.length > 0 && (
+        <div class="tkd-pair">
+          {ressenti.map((x) => (
+            <section class:list={['fare-box', 'tkd-feel', x.key === 'aime' ? 'plus' : 'minus']}>
+              <h3 class="lbl"><span class="tkd-feel-i" aria-hidden="true">{x.key === 'aime' ? '+' : '−'}</span>{x.titre}</h3>
+              <p class="prose">{b.detail[x.key]}</p>
+            </section>
+          ))}
         </div>
+      )}
+      {b.detail?.retenu && (
+        <figure class="tkd-quote">
+          <figcaption class="lbl">Ce que j’en retiens</figcaption>
+          <blockquote class="ttl tkd-retenu">{b.detail.retenu}</blockquote>
+        </figure>
       )}
       {b.cartes_bonus.length > 0 && (
         <section class="tkd-bonus" aria-labelledby={`db-${b.id}`}>
-          <h3 class="lbl" id={`db-${b.id}`}>{b.cartes_bonus.length > 1 ? `✦ ${b.cartes_bonus.length} initiatives cachées dans ce billet` : '✦ Une initiative cachée dans ce billet'}</h3>
+          <div class="tkd-bonus-head">
+            <h3 class="ttl tkd-bonus-t" id={`db-${b.id}`} tabindex="-1">{b.cartes_bonus.length > 1 ? `${b.cartes_bonus.length} initiatives cachées` : 'Une initiative cachée'}</h3>
+            <p class="tkd-bonus-hint">Ouvrez une carte pour la composter et remplir le cube du panneau.</p>
+          </div>
           {b.cartes_bonus.map((x) => <BonusCard carte={x} year={b.annee} />)}
         </section>
       )}

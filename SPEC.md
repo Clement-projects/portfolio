@@ -56,7 +56,7 @@ Les valeurs exactes sont dans `design-system/tokens.json`. Rappel :
 
 1. **Barre de navigation** (verre) : nom, lien « Le voyage », bouton secondaire « CV PDF » (si `contact.cv_pdf`), bouton principal « Me contacter » (mailto). Les liens « Pause ludique » et « Bibliothèque » n'apparaissent que lorsque la section correspondante de `site.json > v2` est renseignée.
 2. **Accueil** : salutation personnalisable (voir § 7), accroche (`accueil.accroche`, H1), ligne « qui / quoi / où » (`accueil.qui_quoi_ou`), invitation au voyage (`accueil.invitation`), bouton « Monter à bord », photo (`contact.photo`). Le bouton « Pause ludique · 1 min » n'apparaît que si `v2.quiz` est renseigné.
-3. **Sélecteur de trajet** : « Trajet complet (9) / Trajet express (5) » en sélecteur à pastille qui glisse (nombres calculés). Lien discret « Filtrer par thème ⌄ » qui déplie des étiquettes de filtre (fonction secondaire, à ne pas mettre en avant). La liste des thèmes est tirée des billets.
+3. **Titre du voyage** : « Le voyage · faites défiler ↓ » et, à droite, le lien discret « Filtrer par thème ⌄ » qui déplie des étiquettes de filtre (fonction secondaire, à ne pas mettre en avant). La liste des thèmes est tirée des billets. Le sélecteur « Trajet complet / Trajet express » a été retiré le 03/12/2026 : le champ `trajet_express` du contenu n'est plus utilisé.
 4. **Le voyage** : scène plein écran (voir § 4).
 5. **Terminus Marseille** : carte sombre avec `site.json > terminus` (titre « Et maintenant, on en parle ? », texte), la carte bonus du billet terminus, puis les boutons « Me contacter » (mailto), « LinkedIn » et « CV PDF ». Un bouton dont la valeur est `null` est masqué. Sous les boutons, un formulaire **« Proposer un échange »** (nom, entreprise, e-mail, téléphone facultatif, message facultatif) : le visiteur laisse ses coordonnées pour être rappelé. Le numéro de Clément n'est jamais publié. La note `pourquoi_ce_site` est affichée discrètement sous la carte, suivie du pied de page (`pied_de_page`).
 6. **Sections V2** (Pause ludique / quiz, Bibliothèque, En dehors du bureau) : non affichées tant que `site.json > v2.*` vaut `null`, mais la structure du code doit pouvoir les accueillir sans refonte.
@@ -73,7 +73,13 @@ C'est le cœur du site et la partie la plus délicate. Reproduire fidèlement le
   - flèches ↑ ↓, réglette des arrêts, clic sur un billet empilé et tabulation vers un billet : la page défile en douceur jusqu'à ce billet ; clic sur le billet en cours : l'ouvrir ;
   - « Aller au terminus → » et la flèche ↓ au dernier billet descendent vers le terminus ; la flèche ↑ au premier billet remonte vers l'accueil.
 - **Animation** : une position continue `q` suit la position voulue par le défilement avec un léger amortissement (`q += (cible − q) × 0,2` par image), ce qui lisse les molettes à crans. Toute la mise en page est calculée à partir de `q`. Avec `prefers-reduced-motion`, `q` suit le défilement sans amortissement et les clapets changent sans animation.
-- **Empilement** : le billet en cours fait au moins la hauteur du panneau (environ 440 px) et occupe le centre. Les billets passés s'empilent au-dessus, les suivants en dessous. On n'en voit qu'une tranche de 11 px décalée, un peu plus petite à chaque rang (échelle −4 %), et ils s'effacent au-delà de 5 rangs. Le contenu du billet en cours (étiquettes de thème, accroche, chiffres, « Ouvrir le billet », voiture et place) se déroule avec l'expansion ; les billets compacts n'affichent que l'arrêt, l'étape, le titre et l'année.
+- **Empilement** : le billet en cours fait au moins la hauteur du panneau (environ 440 px) et occupe le centre. Les billets passés s'empilent au-dessus, les suivants en dessous. On n'en voit qu'une tranche de 11 px décalée, un peu plus petite à chaque rang (échelle −4 %), et ils s'effacent au-delà de 5 rangs. Les billets compacts n'affichent que l'arrêt, l'étape, le titre et l'année. Le contenu du billet en cours se déroule avec l'expansion, dans cet ordre de lecture (du plus structurant au plus détaillé) :
+  1. « ARRÊT 08 · EXPÉRIENCES PRO » en petites capitales ;
+  2. le **titre** (le rôle), puis le **`lieu`** juste dessous (où) ;
+  3. l'**accroche**, sur trois lignes au plus ;
+  4. les **chiffres clés** dans une bande à trois colonnes séparées par des filets, valeurs en grand ;
+  5. une ligne d'action : à gauche, la pastille terracotta « ✦ n initiatives cachées » (ou « ✦ Initiative à découvrir » pour un billet-initiative), dont l'étoile scintille quand le billet passe devant et qui devient neutre « initiatives compostées » une fois tout trouvé ; à droite, le bouton « Ouvrir le billet → ».
+  Les étiquettes de thème ne sont plus sur le billet (elles restent dans le billet déplié et dans le filtre).
 - **Talon** : voiture = numéro de l'étape, place = numéro de l'arrêt sur deux chiffres (« Voiture 3 · place 05 »), année, code-barres.
 - **Tampon sur le billet** : tant qu'un billet contient au moins une initiative non compostée (carte bonus ou billet-initiative), il porte le tampon en pointillés « À COMPOSTER ✦ ». Quand toutes ses initiatives sont compostées, il porte le tampon plein « COMPOSTÉ ✦ année ». Un billet sans initiative n'a pas de tampon.
 - **Billet-initiative** (`initiative_billet: true`) : sa `bulle_initiative` s'affiche en aperçu sur le billet en cours, avec le repère « ✦ Initiative ».
@@ -88,19 +94,21 @@ C'est le cœur du site et la partie la plus délicate. Reproduire fidèlement le
 S'ouvre au clic sur le billet en cours (fenêtre modale par-dessus la page, voile léger). Il a la forme d'un grand billet :
 
 - **Bandeau** sombre en haut (reste visible au défilement) : « BILLET N° 05 · ALLER SIMPLE », « ÉTAPE 3/5 · EXPÉRIENCES PRO », bouton fermer.
-- **Corps** :
-  - trajet « DÉPART 2023 → ARRIVÉE 2025 » tiré de `periode` (si une seule année : départ = arrivée ; « aujourd'hui » s'affiche « AUJ. »), avec le `lieu` ;
-  - « DESTINATION » et le `titre` en grand ;
-  - une rangée de champs : CLASSE (« ✦ Initiative » pour un billet-initiative, sinon le premier thème), THÈMES (les autres), ARRÊT (« 05 / 09 ») ;
+- **Corps**, organisé du plus important au plus détaillé :
+  - le `titre` en grand, avec dessous le `lieu` et la `periode` (« Kanbios · Paris… · 2025 – aujourd'hui ») ;
+  - une rangée de champs : TRAJET (« 2023 → 2025 » tiré de `periode` ; si une seule année, départ = arrivée ; « aujourd'hui » s'affiche « Auj. »), CLASSE (« ✦ Initiative » pour un billet-initiative, sinon le premier thème), THÈMES (les autres) ;
+  - s'il y a des cartes bonus, un raccourci terracotta « ✦ n initiatives cachées dans ce billet ⌄ » qui descend jusqu'aux cartes et les fait briller ;
   - l'`accroche` ;
-  - les `chiffres` en champs (« EN CHIFFRES ») ;
-  - les rubriques de `detail` en cases sur deux colonnes, dans cet ordre et avec ces titres : **Le contexte** (`contexte`) · **Ce que j'ai fait** (`action`) · **Ce qui a été structurant** (`structurant`) · **Ce qui m'a différencié** (`differenciant`) · **Ce que j'ai aimé** (`aime`) · **Ce que j'ai moins aimé** (`moins_aime`) ;
-  - **Ce que j'en retiens** (`retenu`) dans un encadré en pointillés ;
+  - **En chiffres** : un seul intitulé, puis les `chiffres` en grand, chacun souligné à gauche d'un filet ;
+  - **la mission** : **Le contexte** (`contexte`) et **Ce que j'ai fait** (`action`) en lignes pleine largeur, intitulé à gauche et texte à droite (comme un CV) ;
+  - **ce qui a marqué** : **Ce qui a été structurant** (`structurant`) et **Ce qui m'a différencié** (`differenciant`) en deux cases côte à côte ;
+  - **le ressenti** : **Ce que j'ai aimé** (`aime`, repère +) et **Ce que j'ai moins aimé** (`moins_aime`, repère −) en deux cases côte à côte ;
+  - **Ce que j'en retiens** (`retenu`) en citation, avec un filet à gauche ;
   - les **cartes bonus** du billet (voir ci-dessous) ;
   - le lien « Voir le projet en ligne » si `lien` est renseigné ;
   - mention en petits caractères « Billet valable pour un échange autour d'un café. Non remboursable, mais toujours échangeable. »
 - **Talon** à droite, séparé par une perforation avec encoches : voiture, place, année, code-barres, tampon, boutons « Billet précédent » et « Billet suivant ».
-- **Cartes bonus** : chaque carte apparaît fermée, avec son `titre`, sa `bulle` et la marque « ✦ À composter ». Le visiteur l'ouvre (clic, Entrée ou Espace : c'est un bouton avec `aria-expanded`) pour lire son `texte` (une liste de paragraphes). Elle passe alors à « Composté » (tampon plein avec l'année du billet) et le compteur avance. Une carte déjà compostée reste ouvrable et refermable.
+- **Cartes bonus** : la section s'ouvre sur « ✦ n initiatives cachées » et une phrase d'explication (« Ouvrez une carte pour la composter et remplir le cube du panneau. »). Chaque carte apparaît fermée : fond terracotta très léger et bordure en pointillés, petit tampon rond en pointillés avec ✦ à gauche, puis « INITIATIVE À COMPOSTER », le `titre` et la `bulle`, et à droite un bouton terracotta « Découvrir ⌄ ». Pour donner envie de cliquer, sans gêner la lecture : à l'ouverture du billet, un reflet balaie une fois chaque carte encore à composter et l'étoile scintille deux fois ; au survol, la carte se soulève légèrement et le tampon pivote. Le visiteur l'ouvre (clic, Entrée ou Espace : c'est un élément `<details>`) pour lire son `texte` (une liste de paragraphes). Au compostage, le tampon s'imprime (encre pleine, avec une onde qui s'étend une fois), la marque devient « COMPOSTÉE · année », le bouton devient « Refermer » puis « Relire », et le compteur avance. Sur la carte sombre du terminus, la carte reprend les mêmes repères en crème, avec un bouton en contour pour laisser « Me contacter » en action principale. Avec `prefers-reduced-motion`, aucune de ces animations ne joue.
 - **Billet-initiative** : il est composté dès l'ouverture du billet déplié.
 - **Champs vides** : une rubrique ou un champ à `null` ne s'affiche pas, et ne laisse ni titre orphelin ni espace vide (par exemple `differenciant` de Happy Soil, ou tout le `detail` du terminus).
 - **Fermeture** : bouton, clic en dehors, Échap. Le focus est piégé dans la fenêtre puis rendu au billet d'origine. La page derrière ne défile pas.
@@ -167,7 +175,6 @@ Si un champ attendu manque, le site affiche un repli propre (élément masqué) 
 ## 7. Détails fonctionnels
 
 - **Salutation personnalisée** : `?pour=Enercoop` dans l'adresse affiche `salutation_personnalisee` avec `{entreprise}` remplacé (« Bonjour l'équipe Enercoop »). La valeur est nettoyée (lettres, chiffres, espaces, tirets, apostrophes, points et `&` seulement), limitée à 40 caractères et insérée comme texte (jamais comme HTML). Sans paramètre, on affiche `salutation_defaut`, ou rien si c'est `null`.
-- **Trajet express** : ne garde que les billets `trajet_express: true` (aujourd'hui 5, terminus compris).
 - **Filtres** : par thème, repliés par défaut.
 - **Progression** : les initiatives compostées sont mémorisées dans `localStorage` (lecture et écriture dans un `try/catch` : le site fonctionne sans). Quand tout est trouvé, un petit message de félicitations s'affiche une fois.
 - **Ciel** : le dégradé passe de l'aube (haut de page) au plein jour (fin du voyage), et un soleil flou monte doucement.
