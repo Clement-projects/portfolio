@@ -37,7 +37,10 @@ function render(fresh?: string) {
     slot.classList.toggle('fresh', !!fresh && all && keys.includes(fresh));
     slot.classList.toggle('is-done', all);
   }
-  for (const card of $$('[data-compost]')) card.classList.toggle('is-done', done.has(card.dataset.compost!));
+  for (const card of $$('[data-compost]')) {
+    card.classList.toggle('is-done', done.has(card.dataset.compost!));
+    card.classList.toggle('stamped', card.dataset.compost === fresh); // le tampon s'imprime sur la carte qu'on vient d'ouvrir
+  }
   for (const c of $$('[data-count]')) c.textContent = String(done.size);
   const cells = $$('.cube span');
   const on = total ? Math.round((done.size * cells.length) / total) : 0;

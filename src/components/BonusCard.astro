@@ -1,16 +1,23 @@
 ---
 import type { CarteBonus } from '../lib/content';
 import Icon from './Icon.astro';
-/** Carte bonus : une initiative cachée. Elle s'ouvre (clic, Entrée, Espace) et se composte. */
+/** Carte bonus : une initiative cachée. Elle s'ouvre (clic, Entrée, Espace) et se composte.
+ *  À gauche, un petit tampon qui passe des pointillés à l'encre pleine ; à droite, une action explicite. */
 interface Props { carte: CarteBonus; year: string; dark?: boolean }
 const { carte, year, dark = false } = Astro.props;
 ---
 <details class:list={['bonus', { 'bonus-dark': dark }]} data-compost={`carte:${carte.id}`}>
   <summary class="bonus-head">
-    <span class="bonus-mark lbl"><span class="when-todo">✦ À composter</span><span class="when-done">✦ Composté · {year}</span></span>
-    <span class="bonus-title ttl">{carte.titre}</span>
-    {carte.bulle && <span class="bonus-bulle">{carte.bulle}</span>}
-    <span class="bonus-chev"><Icon name="chev" size={16} /></span>
+    <span class="bonus-badge" aria-hidden="true"><span class="bonus-star">✦</span></span>
+    <span class="bonus-text">
+      <span class="bonus-mark lbl"><span class="when-todo">Initiative à composter</span><span class="when-done">Compostée · {year}</span></span>
+      <span class="bonus-title ttl">{carte.titre}</span>
+      {carte.bulle && <span class="bonus-bulle">{carte.bulle}</span>}
+    </span>
+    <span class="bonus-cta" aria-hidden="true">
+      <span class="when-closed"><span class="when-todo">Découvrir</span><span class="when-done">Relire</span></span><span class="when-open">Refermer</span>
+      <Icon name="chev" size={15} class="bonus-chev" />
+    </span>
   </summary>
   <div class="bonus-body">
     {carte.texte.map((p) => <p>{p}</p>)}

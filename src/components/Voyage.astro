@@ -6,7 +6,6 @@ import Icon from './Icon.astro';
 
 const first = billets[0];
 const firstEtape = etapes[etapeIndex(first)];
-const nExpress = billets.filter((b) => b.trajet_express).length;
 const N = initiatives.length;
 const panel = etapes.map((e) => ({ id: e.id, nom: e.nom, flap: nomPanneau(e) }));
 const cube = ['#C8402F', '#E2B23A', '#2856A6', '#3E8A55', '#DB7A2E', '#FFFFFF', '#C8402F', '#2856A6', '#E2B23A'];
@@ -14,17 +13,12 @@ const cube = ['#C8402F', '#E2B23A', '#2856A6', '#3E8A55', '#DB7A2E', '#FFFFFF', 
 <div class="cue wrap" id="trajet">
   <div class="cue-row">
     <h2 class="eyebrow cue-title">Le voyage · faites défiler ↓</h2>
-    <div class="seg" role="group" aria-label="Longueur du voyage" data-seg>
-      <span aria-hidden="true" class="pill"></span>
-      <button type="button" aria-pressed="true" data-trajet="complet">Trajet complet<span class="n">{billets.length}</span></button>
-      <button type="button" aria-pressed="false" data-trajet="express">Trajet express<span class="n">{nExpress}</span></button>
+    <div class="filt-row">
+      <button type="button" class="chip" aria-pressed="true" data-filt-clear hidden><span data-filt-label></span><span aria-hidden="true"> ×</span><span class="sr-only"> : retirer le filtre</span></button>
+      <button type="button" class="filt-toggle" aria-expanded="false" aria-controls="filtres" data-filt-toggle>
+        Filtrer par thème<Icon name="chev" size={14} class="chev" />
+      </button>
     </div>
-  </div>
-  <div class="filt-row">
-    <button type="button" class="filt-toggle" aria-expanded="false" aria-controls="filtres" data-filt-toggle>
-      Filtrer par thème<Icon name="chev" size={14} class="chev" />
-    </button>
-    <button type="button" class="chip" aria-pressed="true" data-filt-clear hidden><span data-filt-label></span><span aria-hidden="true"> ×</span><span class="sr-only"> : retirer le filtre</span></button>
   </div>
   <div class="filters" id="filtres" role="group" aria-label="Filtrer par thème" hidden>
     <button type="button" class="chip" aria-pressed="true" data-theme="">Tous les thèmes</button>

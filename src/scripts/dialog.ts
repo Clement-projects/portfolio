@@ -66,6 +66,17 @@ export function initDialogs(getScene: () => SceneApi | null) {
       const nextOpener = $<HTMLElement>(`.tk-wrap[data-id="${CSS.escape(next)}"] [data-open]`);
       open(next, nextOpener);
     }));
+    // « n initiatives cachées dans ce billet » : descend jusqu'aux cartes et fait briller celles à composter
+    $$<HTMLAnchorElement>('[data-jump]', d).forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const sec = document.getElementById(a.dataset.jump!)?.closest<HTMLElement>('.tkd-bonus');
+      if (!sec) return;
+      sec.scrollIntoView({ behavior: reducedMotion() ? 'instant' : 'smooth', block: 'start' });
+      $<HTMLElement>('.tkd-bonus-t', sec)?.focus({ preventScroll: true });
+      sec.classList.remove('glint');
+      void sec.offsetWidth;
+      sec.classList.add('glint');
+    }));
     $$<HTMLAnchorElement>('[data-close-to]', d).forEach((a) => a.addEventListener('click', (e) => {
       e.preventDefault();
       close(false);
